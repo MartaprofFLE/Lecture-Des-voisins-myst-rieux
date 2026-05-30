@@ -1,0 +1,2512 @@
+
+
+<!-- Des voisins mystérieux — Llibre de lectura interactiu (A2) -->
+<!-- Text adaptat (versió simplificada original) per a lectors principiants -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Des voisins mystérieux — Lecture interactive</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap');
+
+:root{
+  --sea-deep:#0a1f2b;
+  --sea:#0e2e3d;
+  --teal:#1f6f7a;
+  --teal-light:#258896;
+  --foam:#7fd1c4;
+  --sand:#e8a33d;
+  --sand-soft:#f3c47a;
+  --coral:#e6553f;
+  --paper:#f6efe2;
+  --paper-2:#efe5d2;
+  --ink:#0a1f2b;
+  --cream:#f4ecdd;
+  --cream-dim:#c8c2b4;
+  --line:rgba(244,236,221,.14);
+  --ok:#4fb286;
+  --display:'Fraunces',serif;
+  --body:'Spectral',Georgia,serif;
+  --mono:'Space Mono',monospace;
+  --radius-lg:20px;
+  --shadow-card:0 24px 60px rgba(0,0,0,.4),0 2px 8px rgba(0,0,0,.2);
+  --transition:.2s cubic-bezier(.4,0,.2,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--body);
+  color:var(--cream);
+  background:
+    radial-gradient(ellipse 1400px 800px at 85% -5%, rgba(31,111,122,.4), transparent 60%),
+    radial-gradient(ellipse 1000px 700px at -5% 105%, rgba(230,85,63,.22), transparent 55%),
+    radial-gradient(ellipse 600px 400px at 50% 50%, rgba(18,58,74,.3), transparent 70%),
+    linear-gradient(160deg, var(--sea-deep) 0%, var(--sea) 50%, #081a23 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+}
+.wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:0 18px 80px}
+
+/* ---------- COVER ---------- */
+#cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:48px 18px;position:relative;z-index:1}
+.cover-badge{font-family:var(--mono);letter-spacing:.32em;font-size:12px;color:var(--foam);border:1px solid rgba(127,209,196,.5);padding:7px 16px;border-radius:30px;text-transform:uppercase;background:rgba(127,209,196,.1);box-shadow:0 0 20px rgba(127,209,196,.1)}
+.cover-art{margin:24px 0 6px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.4))}
+.cover-title{font-family:var(--display);font-weight:800;font-size:clamp(40px,9vw,82px);line-height:.95;margin:6px 0 2px;letter-spacing:-.02em}
+.cover-title .l1{display:block;color:var(--cream)}
+.cover-title .l2{display:block;color:var(--sand);font-style:italic;font-weight:600;text-shadow:0 0 60px rgba(232,163,61,.3)}
+.cover-sub{font-family:var(--mono);font-size:13px;color:var(--cream-dim);letter-spacing:.12em;margin-top:14px;text-transform:uppercase}
+.cover-lead{max-width:500px;margin:18px auto 0;color:var(--cream);opacity:.92;font-size:17px;line-height:1.55}
+
+.name-card{position:relative;margin-top:34px;background:linear-gradient(160deg,rgba(18,58,74,.9),rgba(8,26,35,.9));border:1px solid rgba(127,209,196,.25);border-radius:var(--radius-lg);padding:30px 26px 24px;width:min(460px,100%);backdrop-filter:blur(12px);box-shadow:0 32px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(244,236,221,.08),0 0 0 1px rgba(127,209,196,.05)}
+.nc-ribbon{position:absolute;top:-15px;left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(135deg,var(--sand),var(--sand-soft));color:#2a1a05;font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:7px 18px;border-radius:30px;box-shadow:0 6px 20px rgba(232,163,61,.4)}
+.nc-intro{margin:8px 0 20px;color:var(--cream);font-size:15.5px;line-height:1.55}
+.nc-intro b{color:var(--sand-soft)}
+.field{text-align:left;margin-bottom:15px}
+.field label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--foam);margin-bottom:7px}
+.field input{width:100%;padding:13px 15px;border-radius:12px;border:1px solid rgba(127,209,196,.15);background:rgba(244,236,221,.06);color:var(--cream);font-family:var(--body);font-size:17px;outline:none;transition:var(--transition)}
+.field input::placeholder{color:var(--cream-dim);opacity:.55}
+.field input:focus{border-color:var(--foam);background:rgba(127,209,196,.1);box-shadow:0 0 0 3px rgba(127,209,196,.15),0 0 20px rgba(127,209,196,.08)}
+button{cursor:pointer;font-family:var(--mono);border:none}
+.btn-go{margin-top:8px;width:100%;padding:15px;border-radius:13px;background:linear-gradient(135deg,var(--sand),#d4922f);color:#2a1a05;font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;transition:var(--transition);box-shadow:0 8px 24px rgba(232,163,61,.3)}
+.btn-go:hover:not(:disabled){background:linear-gradient(135deg,var(--sand-soft),var(--sand));transform:translateY(-2px);box-shadow:0 14px 32px rgba(232,163,61,.4)}
+.btn-go:active:not(:disabled){transform:translateY(0)}
+.btn-go:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+.nc-hint{margin:14px 0 0;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--cream-dim)}
+
+/* ---------- APP SHELL ---------- */
+#app{display:none}
+header.bar{position:sticky;top:0;z-index:30;background:rgba(8,26,35,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);box-shadow:0 4px 24px rgba(0,0,0,.2)}
+.bar-inner{max-width:920px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar-title{font-family:var(--display);font-weight:700;font-size:20px}
+.bar-title span{color:var(--sand)}
+.student-tag{font-family:var(--mono);font-size:11px;color:var(--cream-dim);letter-spacing:.08em;margin-left:auto;text-align:right}
+.student-tag b{color:var(--foam)}
+.btn-bar-reset{font-family:var(--body);font-size:15px;background:transparent;color:var(--cream-dim);border:1px solid var(--line);border-radius:8px;padding:5px 10px;transition:var(--transition);line-height:1;flex-shrink:0;cursor:pointer}
+.btn-bar-reset:hover{color:var(--coral);border-color:var(--coral)}
+.progress-wrap{width:100%;height:5px;background:rgba(244,236,221,.06);border-radius:6px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--foam),var(--sand),var(--coral));transition:width .6s cubic-bezier(.4,0,.2,1);border-radius:6px}
+nav.tabs{display:flex;gap:6px;width:100%;flex-wrap:wrap}
+.tab{padding:9px 16px;border-radius:10px 10px 0 0;background:transparent;color:var(--cream-dim);font-size:13px;letter-spacing:.05em;border:1px solid transparent;border-bottom:none;display:flex;align-items:center;gap:7px;transition:var(--transition)}
+.tab.active{background:rgba(244,236,221,.08);color:var(--cream);border-color:var(--line);box-shadow:inset 0 1px 0 rgba(244,236,221,.06)}
+.tab:hover:not(:disabled):not(.active){background:rgba(244,236,221,.04);color:var(--cream)}
+.tab:disabled{opacity:.4;cursor:not-allowed}
+.tab .lk{font-size:12px}
+
+main{padding-top:26px}
+.view{display:none;animation:fade .35s cubic-bezier(.4,0,.2,1)}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Cover entrance animation */
+#cover > *{animation:coverIn .6s cubic-bezier(.4,0,.2,1) both}
+.cover-badge{animation-delay:.05s}
+.cover-art{animation-delay:.1s}
+.cover-title{animation-delay:.18s}
+.cover-sub{animation-delay:.24s}
+.cover-lead{animation-delay:.3s}
+.name-card,.resume-bar{animation-delay:.38s}
+@keyframes coverIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* ---------- IL·LUSTRACIÓ CAPÍTOL ---------- */
+.ch-illustration{width:100%;border-radius:14px;overflow:hidden;margin-bottom:18px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.ch-illustration svg{display:block;width:100%;height:auto}
+
+/* ---------- RESUM POST-CAPÍTOL ---------- */
+.ch-summary-card{background:linear-gradient(135deg,rgba(31,111,122,.25),rgba(8,26,35,.4));border:1px solid rgba(127,209,196,.3);border-radius:16px;padding:20px 22px;margin-top:16px;display:none;animation:fade .4s ease}
+.ch-summary-card.show{display:block}
+.ch-summary-card .cs-label{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--foam);margin-bottom:8px}
+.ch-summary-card .cs-text{font-size:16px;color:var(--cream);line-height:1.6}
+.ch-summary-card .cs-next{margin-top:14px;display:flex;align-items:center;gap:10px}
+.btn-next-ch{background:linear-gradient(135deg,var(--foam),#68c4b5);color:#08222b;font-weight:700;padding:11px 20px;border-radius:11px;font-size:14px;letter-spacing:.04em;transition:var(--transition);box-shadow:0 4px 12px rgba(127,209,196,.25)}
+.btn-next-ch:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(127,209,196,.35)}
+.cs-done-msg{font-family:var(--mono);font-size:12px;color:var(--ok)}
+
+/* ---------- SCROLL PROGRESS ---------- */
+.scroll-progress-wrap{position:sticky;top:0;z-index:5;height:3px;background:rgba(10,31,43,.12);border-radius:0 0 3px 3px;margin:-2px -30px 16px;overflow:hidden}
+.scroll-progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--teal),var(--foam));transition:width .15s}
+
+/* ---------- PANTALLA FINAL ---------- */
+#final-screen{display:none;position:fixed;inset:0;z-index:100;background:rgba(5,15,25,.96);backdrop-filter:blur(8px);flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 20px}
+#final-screen.show{display:flex;animation:fade .5s ease}
+.fs-stars{font-size:48px;letter-spacing:8px;margin-bottom:12px}
+.fs-title{font-family:var(--display);font-size:clamp(32px,7vw,58px);font-weight:800;color:var(--sand);line-height:1;margin-bottom:8px}
+.fs-name{font-family:var(--display);font-size:clamp(20px,4vw,32px);font-style:italic;color:var(--foam);margin-bottom:20px}
+.fs-score-wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin-bottom:24px}
+.fs-score-pill{background:rgba(244,236,221,.06);border:1px solid var(--line);border-radius:16px;padding:16px 24px;min-width:120px}
+.fs-score-pill .sp-num{font-family:var(--display);font-size:36px;font-weight:800;color:var(--sand)}
+.fs-score-pill .sp-label{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--cream-dim);text-transform:uppercase;margin-top:4px}
+.fs-msg{max-width:420px;font-size:17px;color:var(--cream);opacity:.9;line-height:1.6;margin-bottom:28px}
+.fs-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn-fs-pdf{background:linear-gradient(135deg,var(--coral),#d4482e);color:#fff;padding:14px 28px;border-radius:13px;font-weight:700;font-size:15px;letter-spacing:.05em;transition:var(--transition);box-shadow:0 6px 20px rgba(230,85,63,.3)}
+.btn-fs-pdf:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(230,85,63,.4)}
+.btn-fs-close{background:transparent;color:var(--cream-dim);border:1px solid var(--line);padding:14px 24px;border-radius:13px;font-size:14px;transition:var(--transition)}
+.btn-fs-close:hover{color:var(--cream);border-color:var(--cream-dim)}
+@keyframes confettiFall{from{transform:translateY(-20px) rotate(0deg);opacity:1}to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.confetti-piece{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;animation:confettiFall linear forwards;z-index:101}
+.comp-lock{position:relative;margin-top:24px}
+.comp-lock-overlay{position:absolute;inset:-8px;z-index:10;border-radius:16px;background:linear-gradient(160deg,rgba(8,26,35,.92),rgba(14,46,61,.88));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:32px 24px;border:1px dashed rgba(127,209,196,.2);transition:opacity .4s,transform .4s}
+.comp-lock-overlay.unlocking{opacity:0;transform:scale(1.02);pointer-events:none}
+.comp-lock-icon{font-size:36px;line-height:1}
+.comp-lock-title{font-family:var(--display);font-size:20px;color:var(--cream);margin:0}
+.comp-lock-sub{font-family:var(--mono);font-size:12px;color:var(--cream-dim);letter-spacing:.06em;margin:0;max-width:340px;line-height:1.6}
+.comp-lock-timer{font-family:var(--mono);font-size:13px;color:var(--foam);background:rgba(127,209,196,.1);border:1px solid rgba(127,209,196,.2);padding:8px 18px;border-radius:30px;letter-spacing:.08em}
+.comp-lock-timer .tbar{display:block;width:180px;height:4px;background:rgba(127,209,196,.15);border-radius:4px;margin:8px auto 0;overflow:hidden}
+.comp-lock-timer .tbar-fill{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--foam),var(--sand));border-radius:4px;transition:width .5s linear}
+.btn-read{background:linear-gradient(135deg,var(--foam),#68c4b5);color:#08222b;font-weight:700;padding:12px 22px;border-radius:11px;font-size:14px;letter-spacing:.05em;transition:var(--transition);box-shadow:0 4px 14px rgba(127,209,196,.25)}
+.btn-read:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(127,209,196,.35)}
+@keyframes unlockBounce{0%{transform:scale(1)}40%{transform:scale(1.04)}70%{transform:scale(.98)}100%{transform:scale(1)}}
+.comp h4{animation:none}
+.comp.just-unlocked h4{animation:unlockBounce .4s ease}
+@keyframes correctPulse{0%{transform:scale(1)}50%{transform:scale(1.015)}100%{transform:scale(1)}}
+.opt.correct{animation:correctPulse .25s ease}
+
+h2.section{font-family:var(--display);font-weight:700;font-size:clamp(26px,5vw,38px);margin:6px 0 4px;letter-spacing:-.01em}
+.section-note{color:var(--cream-dim);font-size:15px;margin:0 0 22px;line-height:1.5}
+
+/* ---------- CHAPTER LIST ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{padding:9px 14px;border-radius:10px;background:rgba(244,236,221,.05);border:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--cream);display:flex;align-items:center;gap:8px;transition:var(--transition)}
+.chip:hover{border-color:rgba(127,209,196,.4);background:rgba(127,209,196,.06);transform:translateY(-1px)}
+.chip:active{transform:translateY(0)}
+.chip.active{background:rgba(31,111,122,.3);border-color:var(--foam);color:#fff;box-shadow:0 0 0 1px rgba(127,209,196,.15),0 4px 16px rgba(31,111,122,.25)}
+.chip .dot{width:9px;height:9px;border-radius:50%;background:rgba(244,236,221,.2);flex-shrink:0;transition:var(--transition)}
+.chip.done .dot{background:var(--ok);box-shadow:0 0 6px rgba(79,178,134,.5)}
+
+/* ---------- READER ---------- */
+.reader{background:var(--paper);color:var(--ink);border-radius:var(--radius-lg);padding:32px 30px;box-shadow:var(--shadow-card);position:relative;overflow:hidden}
+.reader::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--foam),var(--sand))}
+.reader .ch-num{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--teal);text-transform:uppercase}
+.reader h3{font-family:var(--display);font-weight:700;font-size:30px;margin:4px 0 18px;color:var(--ink);letter-spacing:-.01em}
+.audio-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:16px;border-bottom:1px dashed rgba(10,31,43,.15)}
+.btn-audio{background:linear-gradient(135deg,var(--coral),#d4482e);color:#fff;padding:11px 18px;border-radius:11px;font-weight:700;font-size:13px;letter-spacing:.05em;display:flex;align-items:center;gap:8px;transition:var(--transition);box-shadow:0 4px 12px rgba(230,85,63,.25)}
+.btn-audio:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(230,85,63,.35)}
+.btn-audio:active{transform:translateY(0)}
+.btn-audio.playing{background:linear-gradient(135deg,var(--teal),var(--teal-light));box-shadow:0 4px 12px rgba(31,111,122,.3)}
+.story{font-size:19px;line-height:1.9;color:#1c2f36}
+.story .w{border-radius:4px;transition:background .1s,box-shadow .1s}
+.story .gloss{border-bottom:2px dotted var(--coral);cursor:help;color:#9c3a2b;font-weight:600;transition:color .15s}
+.story .gloss:hover{color:#7a2c20}
+.glossbox{position:fixed;z-index:60;max-width:280px;background:linear-gradient(160deg,#0d3040,#081a23);color:var(--cream);padding:14px 16px;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.55),0 0 0 1px rgba(127,209,196,.15);font-size:14px;line-height:1.5;display:none;backdrop-filter:blur(8px)}
+.glossbox .gw{font-family:var(--mono);color:var(--sand);font-size:12px;letter-spacing:.06em;display:block;margin-bottom:5px}
+.glossbox .gca{color:var(--foam);font-style:italic;display:block;margin-top:6px;font-size:13px;padding-top:6px;border-top:1px solid var(--line)}
+
+/* Chapter prev/next navigation */
+.ch-nav{display:flex;gap:10px;margin-top:20px;padding-top:16px;border-top:1px dashed rgba(10,31,43,.15)}
+.btn-ch-prev,.btn-ch-next{flex:1;padding:11px 14px;border-radius:11px;border:1px solid rgba(10,31,43,.18);background:#faf6ec;color:var(--teal);font-family:var(--mono);font-size:12px;letter-spacing:.04em;transition:var(--transition);display:flex;align-items:center;gap:6px}
+.btn-ch-prev{justify-content:flex-start}
+.btn-ch-next{justify-content:flex-end;margin-left:auto}
+.btn-ch-prev:hover,.btn-ch-next:hover{background:var(--teal);color:#fff;border-color:var(--teal);transform:translateY(-1px)}
+.btn-ch-prev:disabled,.btn-ch-next:disabled{opacity:.3;cursor:not-allowed;transform:none}
+
+.vocab-panel{margin-top:24px;background:var(--paper-2);border-radius:14px;padding:18px 20px;border:1px solid rgba(10,31,43,.1)}
+.vocab-panel h4{font-family:var(--display);margin:0 0 12px;color:var(--teal);font-size:18px}
+.vocab-list{display:grid;grid-template-columns:1fr;gap:8px}
+.vocab-item{display:flex;gap:10px;font-size:15px;color:#23373e;border-bottom:1px solid rgba(10,31,43,.07);padding-bottom:7px}
+.vocab-item .vw{font-weight:700;color:#9c3a2b;min-width:130px;font-family:var(--body)}
+.vocab-item .vca{color:var(--teal);font-style:italic}
+
+/* ---------- COMPREHENSION ---------- */
+.comp{margin-top:24px}
+.comp h4{font-family:var(--display);color:var(--ink);font-size:19px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.q{background:#fff;border:1px solid rgba(10,31,43,.1);border-radius:13px;padding:16px 18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(10,31,43,.04)}
+.q .qt{font-weight:600;margin-bottom:11px;color:var(--ink);font-size:16px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;padding:11px 14px;border-radius:10px;border:1px solid rgba(10,31,43,.12);background:#faf6ec;color:var(--ink);font-family:var(--body);font-size:15px;transition:var(--transition);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--teal);background:#fff;transform:translateX(2px)}
+.opt:disabled{cursor:default}
+.opt.correct{background:rgba(79,178,134,.15);border-color:var(--ok);color:#1d6347;font-weight:600}
+.opt.wrong{background:rgba(230,85,63,.12);border-color:var(--no);color:#a3392a}
+.ch-finish{margin-top:8px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn-finish{background:linear-gradient(135deg,var(--teal),var(--teal-light));color:#fff;padding:12px 20px;border-radius:11px;font-weight:700;font-size:13px;letter-spacing:.05em;transition:var(--transition);box-shadow:0 4px 12px rgba(31,111,122,.25)}
+.btn-finish:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 20px rgba(31,111,122,.35)}
+.btn-finish:active:not(:disabled){transform:translateY(0)}
+.btn-finish:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.finish-msg{font-size:14px;color:#1d6347;font-weight:600}
+
+/* ---------- LOCK SCREEN ---------- */
+.locked{text-align:center;padding:70px 24px;background:rgba(8,26,35,.5);border:1px dashed var(--line);border-radius:18px}
+.locked .lkicon{font-size:48px}
+.locked h3{font-family:var(--display);font-size:26px;margin:14px 0 6px}
+.locked p{color:var(--cream-dim);max-width:420px;margin:0 auto}
+.locked .mini-prog{font-family:var(--mono);color:var(--sand);margin-top:14px;font-size:14px}
+
+/* ---------- ACTIVITIES ---------- */
+.activity{background:rgba(244,236,221,.04);border:1px solid var(--line);border-radius:18px;padding:26px 24px;margin-bottom:24px;backdrop-filter:blur(2px);transition:var(--transition)}
+.activity:hover{border-color:rgba(127,209,196,.15)}
+.activity h3{font-family:var(--display);font-size:22px;margin:0 0 4px;color:var(--sand-soft)}
+.activity .ahint{color:var(--cream-dim);font-size:14px;margin:0 0 18px;line-height:1.5}
+.match-row,.trou-row{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap;padding:8px;border-radius:10px;transition:var(--transition)}
+.match-row .ml{flex:1;min-width:140px;font-size:16px}
+.match-row select,.trou-row select,.trou-row input{font-family:var(--body);font-size:15px;padding:9px 12px;border-radius:10px;border:1px solid rgba(127,209,196,.15);background:rgba(8,26,35,.7);color:var(--cream);min-width:170px;transition:var(--transition);outline:none}
+.match-row select:focus,.trou-row select:focus,.trou-row input:focus{border-color:var(--foam);box-shadow:0 0 0 2px rgba(127,209,196,.15)}
+.tf-row{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap;padding:13px 16px;background:rgba(8,26,35,.4);border-radius:12px;border:1px solid transparent;transition:var(--transition)}
+.tf-row:hover{border-color:var(--line)}
+.tf-row .tft{flex:1;min-width:200px;font-size:16px}
+.tf-btns{display:flex;gap:7px}
+.tf-btn{padding:8px 16px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--cream);font-size:13px;transition:var(--transition)}
+.tf-btn:hover:not(.sel){background:rgba(127,209,196,.08);border-color:rgba(127,209,196,.3)}
+.tf-btn.sel{background:var(--teal);border-color:var(--foam);color:#fff;box-shadow:0 2px 8px rgba(31,111,122,.3)}
+.trou-row .tt{font-size:16px}
+.trou-row input{min-width:130px}
+.act-check{margin-top:14px;background:linear-gradient(135deg,var(--sand),#d4922f);color:#2a1a05;padding:12px 22px;border-radius:11px;font-weight:700;letter-spacing:.05em;font-size:13px;transition:var(--transition);box-shadow:0 4px 12px rgba(232,163,61,.2)}
+.act-check:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(232,163,61,.3)}
+.act-check:active{transform:translateY(0)}
+.act-score{margin-top:14px;font-family:var(--mono);font-size:15px}
+.act-score.good{color:var(--ok)}
+.row-ok{outline:2px solid var(--ok);border-radius:11px;background:rgba(79,178,134,.05)!important}
+.row-no{outline:2px solid var(--no);border-radius:11px}
+.sol{font-size:13px;color:var(--foam);font-style:italic;margin-left:4px}
+
+/* ---------- RESULTS ---------- */
+.score-hero{text-align:center;background:rgba(244,236,221,.04);border:1px solid var(--line);border-radius:18px;padding:36px 24px;margin-bottom:22px;position:relative;overflow:hidden}
+.score-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 50% 0%,rgba(232,163,61,.08),transparent 60%)}
+.score-big{font-family:var(--display);font-size:68px;font-weight:800;color:var(--sand);line-height:1;position:relative}
+.score-lab{font-family:var(--mono);letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--cream-dim);margin-top:8px;position:relative}
+.score-table{width:100%;border-collapse:collapse;margin-bottom:22px}
+.score-table th,.score-table td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);font-size:15px}
+.score-table th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-dim)}
+.score-table td.sc{font-family:var(--mono);color:var(--foam);text-align:right}
+.btn-pdf{display:block;width:100%;padding:16px;border-radius:13px;background:linear-gradient(135deg,var(--coral),#d4482e);color:#fff;font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;transition:var(--transition);box-shadow:0 6px 20px rgba(230,85,63,.25)}
+.btn-pdf:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 30px rgba(230,85,63,.35)}
+.btn-pdf:active:not(:disabled){transform:translateY(0)}
+.btn-pdf:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.pdf-note{text-align:center;color:var(--cream-dim);font-size:13px;margin-top:12px}
+.footer{margin-top:40px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--cream-dim);letter-spacing:.08em;opacity:.6}
+.footer b{color:var(--foam)}
+@media(max-width:540px){.reader{padding:22px 18px}.story{font-size:17px}.vocab-item .vw{min-width:100px}.bar-inner{gap:10px}.score-big{font-size:52px}}
+
+/* resume bar */
+.resume-bar{background:linear-gradient(160deg,rgba(31,111,122,.25),rgba(8,26,35,.3));border:1px solid rgba(127,209,196,.3);border-radius:18px;padding:22px 24px;width:min(460px,100%);margin-bottom:8px;text-align:center;font-size:17px;backdrop-filter:blur(8px)}
+.resume-bar b{color:var(--foam)}
+.resume-bar .rb-sub{display:block;color:var(--cream-dim);font-size:14px;margin-top:4px}
+.resume-bar .rb-btns{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.rb-go{background:linear-gradient(135deg,var(--foam),#68c4b5);color:#08222b;font-weight:700;padding:11px 18px;border-radius:10px;font-size:14px;letter-spacing:.04em;transition:var(--transition);box-shadow:0 4px 12px rgba(127,209,196,.25)}
+.rb-go:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(127,209,196,.35)}
+.rb-reset{background:transparent;color:var(--cream-dim);border:1px solid var(--line);padding:11px 16px;border-radius:10px;font-size:13px;transition:var(--transition)}
+.rb-reset:hover{color:var(--coral);border-color:var(--coral)}
+
+/* auto-évaluation (reader) */
+.selfeval{margin-top:18px;padding-top:16px;border-top:1px dashed rgba(10,31,43,.15);display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.se-label{font-family:var(--body);font-weight:600;color:var(--teal);font-size:15px}
+.se-btns{display:flex;gap:8px;flex-wrap:wrap}
+.se-btn{padding:9px 14px;border-radius:10px;border:1px solid rgba(10,31,43,.15);background:#faf6ec;color:var(--ink);font-family:var(--body);font-size:14px;transition:var(--transition)}
+.se-btn:hover{border-color:var(--teal);transform:translateY(-1px)}
+.se-btn.sel{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 3px 10px rgba(31,111,122,.3)}
+
+/* auto-évaluation (résultats) */
+.sev-summary{background:rgba(244,236,221,.04);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:22px}
+.sev-h{font-family:var(--display);margin:0 0 14px;color:var(--sand-soft);font-size:19px}
+.sev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.sev-cell{display:flex;flex-direction:column;align-items:center;gap:3px;background:rgba(8,26,35,.4);border:1px solid var(--line);border-radius:11px;padding:13px 6px;font-family:var(--mono);font-size:12px;color:var(--cream-dim);transition:var(--transition)}
+.sev-cell:hover{border-color:rgba(127,209,196,.2)}
+.sev-e{font-size:24px;font-family:var(--body)}
+.sev-l{color:var(--foam);font-size:11px}
+
+.btn-reset{display:block;width:100%;margin-top:14px;padding:12px;border-radius:11px;background:transparent;border:1px solid var(--line);color:var(--cream-dim);font-size:13px;letter-spacing:.05em;transition:var(--transition)}
+.btn-reset:hover{color:var(--coral);border-color:var(--coral)}
+
+/* Chips bloquejats */
+.chip.locked{opacity:.45;cursor:not-allowed}
+.chip.locked:hover{transform:none;border-color:var(--line);background:rgba(244,236,221,.05)}
+.chip .lock-ico{font-size:11px;opacity:.7}
+
+/* Pantalla de bloqueig de capítol */
+.ch-locked{text-align:center;padding:60px 24px 50px;background:rgba(8,26,35,.45);border:1px dashed var(--line);border-radius:18px;animation:fade .35s cubic-bezier(.4,0,.2,1)}
+.ch-locked .cl-icon{font-size:44px;margin-bottom:14px}
+.ch-locked h3{font-family:var(--display);font-size:24px;margin:0 0 8px;color:var(--cream)}
+.ch-locked p{color:var(--cream-dim);max-width:380px;margin:0 auto;font-size:15px;line-height:1.55}
+.ch-locked .cl-prev{margin-top:18px;font-family:var(--mono);font-size:13px;color:var(--sand);background:rgba(232,163,61,.1);border:1px solid rgba(232,163,61,.25);padding:8px 18px;border-radius:30px;display:inline-block}
+
+/* Animació desbloqueig chip */
+@keyframes chipUnlock{0%{transform:scale(1)}40%{transform:scale(1.12)}70%{transform:scale(.96)}100%{transform:scale(1)}}
+.chip.just-unlocked{animation:chipUnlock .4s ease}
+.redac-frame{background:var(--paper);color:var(--ink);border-radius:var(--radius-lg);padding:28px 28px 22px;box-shadow:var(--shadow-card);position:relative;overflow:hidden}
+.redac-frame::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--sand),var(--coral),var(--foam))}
+.redac-frame h3{font-family:var(--display);font-size:22px;margin:0 0 4px;color:var(--ink)}
+.redac-hint{color:#5a6b6f;font-size:14px;margin:0 0 18px;line-height:1.55;font-style:italic}
+.redac-guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:20px}
+.redac-guide-item{background:var(--paper-2);border-radius:11px;padding:12px 14px;border-left:3px solid var(--teal)}
+.redac-guide-item .rg-q{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--teal);text-transform:uppercase;margin-bottom:4px}
+.redac-guide-item .rg-ex{font-size:13px;color:#3a5560;font-style:italic}
+
+/* checklist d'elements narratius */
+.redac-checklist{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.rc-item{display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:30px;font-family:var(--mono);font-size:12px;letter-spacing:.03em;border:1px solid rgba(10,31,43,.15);background:#f0ece2;color:#5a6b6f;transition:background .35s,color .35s,border-color .35s}
+.rc-item.done{background:rgba(79,178,134,.15);border-color:var(--ok);color:#1d6347}
+.rc-item .rc-dot{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:background .25s}
+.rc-item.done .rc-dot{background:var(--ok);border-color:var(--ok)}
+.rc-item.done .rc-dot::after{content:"✓";font-size:9px;color:#fff;font-weight:700}
+
+.redac-textarea{width:100%;min-height:210px;padding:16px 18px;border-radius:13px;border:1.5px solid rgba(10,31,43,.18);background:#fafaf6;color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.8;resize:vertical;outline:none;transition:border-color .25s,box-shadow .25s;box-sizing:border-box}
+.redac-textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(31,111,122,.1)}
+.redac-textarea::placeholder{color:#a0aeaf;font-style:italic}
+.redac-textarea.wc-low{border-color:#e8a33d}
+.redac-textarea.wc-ok{border-color:var(--ok);box-shadow:0 0 0 2px rgba(79,178,134,.12)}
+.redac-textarea.wc-over{border-color:var(--coral)}
+
+/* barra de progrés de paraules */
+.wc-bar-wrap{margin:10px 0 4px;height:6px;background:rgba(10,31,43,.08);border-radius:6px;overflow:hidden}
+.wc-bar-fill{height:100%;width:0%;border-radius:6px;transition:width .3s,background .3s}
+
+.redac-footer{display:flex;align-items:center;gap:16px;margin-top:12px;flex-wrap:wrap}
+.redac-wordcount{font-family:var(--mono);font-size:13px;color:#5a6b6f;letter-spacing:.04em}
+.redac-wordcount b{color:var(--teal);transition:color .25s}
+.redac-wordcount b.low{color:#e8a33d}
+.redac-wordcount b.ok{color:var(--ok)}
+.redac-wordcount b.over{color:var(--coral)}
+.redac-save{background:linear-gradient(135deg,var(--teal),var(--teal-light));color:#fff;padding:11px 20px;border-radius:11px;font-weight:700;font-size:13px;letter-spacing:.05em;transition:var(--transition);box-shadow:0 4px 12px rgba(31,111,122,.2)}
+.redac-save:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(31,111,122,.3)}
+.redac-saved{font-family:var(--mono);font-size:12px;color:var(--ok);display:none;align-items:center;gap:5px}
+.redac-saved.show{display:flex}
+
+/* pannell de consell (apareix en guardar amb poc text) */
+.redac-tip{margin-top:16px;background:rgba(232,163,61,.1);border:1px solid rgba(232,163,61,.3);border-radius:14px;padding:16px 18px;display:none;animation:fade .3s ease}
+.redac-tip.show{display:block}
+.redac-tip .rt-title{font-family:var(--display);font-size:16px;color:#7a4a00;margin:0 0 8px;display:flex;align-items:center;gap:7px}
+.redac-tip .rt-body{font-size:14px;color:#5a3a00;line-height:1.6}
+.redac-tip .rt-chapters{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.rt-ch{font-family:var(--mono);font-size:11px;background:rgba(232,163,61,.2);border:1px solid rgba(232,163,61,.4);color:#6a3a00;padding:5px 11px;border-radius:20px;cursor:pointer;transition:var(--transition)}
+.rt-ch:hover{background:var(--sand);color:#2a1a05}
+
+/* missatge final quan la redacció és completa */
+.redac-congrats{margin-top:16px;background:rgba(79,178,134,.1);border:1px solid rgba(79,178,134,.3);border-radius:14px;padding:16px 18px;display:none;animation:fade .4s ease}
+.redac-congrats.show{display:block}
+.redac-congrats .rc-title{font-family:var(--display);font-size:17px;color:#1d6347;margin:0 0 6px}
+.redac-congrats .rc-body{font-size:14px;color:#2a5040;line-height:1.55}
+
+/* no-paste */
+@keyframes noPasteFlash{0%,100%{border-color:var(--coral)}50%{border-color:#ff8c70;background:#fff5f3}}
+.redac-textarea.no-paste-flash{animation:noPasteFlash .3s ease 2}
+.no-paste-hint{margin-top:8px;font-family:var(--mono);font-size:12px;color:var(--coral);background:rgba(230,85,63,.08);border:1px solid rgba(230,85,63,.25);padding:8px 14px;border-radius:10px;display:none;animation:fade .2s ease}
+.no-paste-hint.show{display:block}
+</style>
+
+<!-- ============ COVER ============ -->
+<section id="cover">
+  <div class="cover-badge">Aventure jeune · Niveaux A1-A2</div>
+  <div class="cover-art">
+    <svg width="150" height="120" viewBox="0 0 150 120" fill="none">
+      <path d="M0 92 Q37 80 75 92 T150 92 V120 H0 Z" fill="#1f6f7a" opacity=".5"/>
+      <path d="M0 100 Q37 90 75 100 T150 100 V120 H0 Z" fill="#123a4a"/>
+      <ellipse cx="75" cy="86" rx="38" ry="9" fill="#0a1f2b" opacity=".5"/>
+      <rect x="48" y="46" width="54" height="42" rx="5" fill="#e8a33d"/>
+      <rect x="48" y="46" width="54" height="42" rx="5" fill="none" stroke="#2a1a05" stroke-width="1.4" opacity=".4"/>
+      <rect x="55" y="55" width="7" height="11" rx="2" fill="#0a1f2b"/>
+      <rect x="71" y="55" width="7" height="11" rx="2" fill="#0a1f2b"/>
+      <rect x="87" y="55" width="7" height="11" rx="2" fill="#0a1f2b"/>
+      <rect x="63" y="72" width="9" height="16" rx="2" fill="#0a1f2b"/>
+      <circle cx="118" cy="22" r="11" fill="#f3c47a"/>
+      <circle cx="118" cy="22" r="11" fill="none" stroke="#7fd1c4" stroke-width="1" opacity=".5"/>
+      <path d="M118 110 L128 96 L138 110 Z" fill="#e6553f"/>
+      <rect x="132" y="80" width="3" height="30" fill="#f4ecdd" opacity=".7"/>
+    </svg>
+  </div>
+  <h1 class="cover-title"><span class="l1">Des voisins</span><span class="l2">mystérieux</span></h1>
+  <div class="cover-sub">Lecture interactive · Texte adapté</div>
+  <p class="cover-lead">Cinq jeunes en vacances sur l'île d'Oléron. Deux voisins bizarres, un fort secret en pleine mer… Lis, écoute et joue au détective !</p>
+
+  <div class="name-card">
+    <div class="nc-ribbon">★ Carte de détective ★</div>
+    <p class="nc-intro">Bienvenue, futur(e) détective ! Écris ton <b>prénom</b> et ton <b>nom</b> : ils apparaîtront sur ton livre et sur tes résultats.</p>
+    <div class="field">
+      <label for="f-prenom">① Ton prénom</label>
+      <input id="f-prenom" type="text" autocomplete="off" placeholder="Ex. : Júlia">
+    </div>
+    <div class="field">
+      <label for="f-nom">② Ton nom</label>
+      <input id="f-nom" type="text" autocomplete="off" placeholder="Ex. : Roca Vidal">
+    </div>
+    <button id="btn-start" class="btn-go" disabled>Commencer l'aventure →</button>
+    <p class="nc-hint">🔒 Ta progression se sauvegarde toute seule sur cet appareil.</p>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="app">
+  <header class="bar">
+    <div class="bar-inner">
+      <div class="bar-title">Des voisins <span>mystérieux</span></div>
+      <div class="student-tag" id="student-tag"></div>
+      <button class="btn-bar-reset" id="btnBarReset" title="Recommencer à zéro">↺</button>
+      <div class="progress-wrap"><div class="progress-bar" id="prog"></div></div>
+      <nav class="tabs">
+        <button class="tab active" data-view="lecture" id="tab-lecture">📖 Lecture</button>
+        <button class="tab" data-view="activites" id="tab-activites" disabled><span class="lk">🔒</span> Activités</button>
+        <button class="tab" data-view="resultats" id="tab-resultats">🏆 Résultats &amp; PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <main>
+      <!-- LECTURE -->
+      <section class="view active" id="view-lecture">
+        <h2 class="section">Lis &amp; écoute</h2>
+        <p class="section-note">Lis et écoute les chapitres dans l'ordre. Réponds aux questions de chaque chapitre pour débloquer le suivant 🔓</p>
+        <div class="chips" id="chapter-chips"></div>
+        <div id="reader-zone"></div>
+      </section>
+
+      <!-- ACTIVITES -->
+      <section class="view" id="view-activites">
+        <h2 class="section">Activités</h2>
+        <p class="section-note">Commence par écrire ton résumé pendant que l'histoire est fraîche, puis fais les quatre activités notées.</p>
+        <div id="redac-zone"></div>
+        <div id="activites-zone"></div>
+      </section>
+
+      <!-- RESULTATS -->
+      <section class="view" id="view-resultats">
+        <h2 class="section">Mes résultats</h2>
+        <p class="section-note">Voici ton bilan. Tu peux télécharger un PDF avec toutes tes réponses et tes notes, prêt à déposer sur Classroom.</p>
+        <div id="resultats-zone"></div>
+      </section>
+    </main>
+    <div class="footer">Texte adapté &amp; activités originales · d'après <b>« Des voisins mystérieux »</b> (collection Aventure jeune · niveaux A1-A2)</div>
+  </div>
+</div>
+
+<div class="glossbox" id="glossbox"></div>
+
+<!-- PANTALLA FINAL -->
+<div id="final-screen">
+  <div class="fs-stars">⭐⭐⭐</div>
+  <div class="fs-title">Bravo !</div>
+  <div class="fs-name" id="fs-name"></div>
+  <div class="fs-score-wrap" id="fs-score-wrap"></div>
+  <p class="fs-msg" id="fs-msg"></p>
+  <div class="fs-btns">
+    <button class="btn-fs-pdf" id="btnFsPdf">⬇ Télécharger mon PDF</button>
+    <button class="btn-fs-close" id="btnFsClose">Continuer →</button>
+  </div>
+</div>
+
+<script>
+/* ====================== DONNÉES ====================== */
+const CHAPTERS = [
+ {
+  "id": 1,
+  "titre": "L'arrivée à l'île d'Oléron",
+  "resume": "Steffi, Pierre et Nicole rejoignent leurs amis Marc et Chantal dans un camping sur l'île d'Oléron. Pour Steffi, c'est la première fois qu'elle voit l'océan !",
+  "svg": `<svg viewBox="0 0 260 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="260" height="110" rx="10" fill="#0e2e3d"/>
+    <path d="M0 75 Q65 60 130 75 T260 75 V110 H0Z" fill="#1f6f7a" opacity=".6"/>
+    <path d="M0 88 Q65 76 130 88 T260 88 V110 H0Z" fill="#123a4a"/>
+    <!-- pont -->
+    <rect x="10" y="52" width="240" height="5" rx="2" fill="#e8a33d" opacity=".8"/>
+    <line x1="30" y1="57" x2="30" y2="72" stroke="#e8a33d" stroke-width="2" opacity=".6"/>
+    <line x1="80" y1="57" x2="80" y2="72" stroke="#e8a33d" stroke-width="2" opacity=".6"/>
+    <line x1="130" y1="57" x2="130" y2="72" stroke="#e8a33d" stroke-width="2" opacity=".6"/>
+    <line x1="180" y1="57" x2="180" y2="72" stroke="#e8a33d" stroke-width="2" opacity=".6"/>
+    <line x1="230" y1="57" x2="230" y2="72" stroke="#e8a33d" stroke-width="2" opacity=".6"/>
+    <!-- voiture -->
+    <rect x="108" y="43" width="34" height="12" rx="3" fill="#7fd1c4"/>
+    <rect x="112" y="38" width="22" height="8" rx="2" fill="#a4e3d8"/>
+    <circle cx="116" cy="56" r="4" fill="#0a1f2b"/><circle cx="116" cy="56" r="2" fill="#c8c2b4"/>
+    <circle cx="134" cy="56" r="4" fill="#0a1f2b"/><circle cx="134" cy="56" r="2" fill="#c8c2b4"/>
+    <!-- soleil -->
+    <circle cx="220" cy="22" r="12" fill="#f3c47a" opacity=".9"/>
+    <line x1="220" y1="5" x2="220" y2="1" stroke="#f3c47a" stroke-width="2"/>
+    <line x1="233" y1="9" x2="236" y2="6" stroke="#f3c47a" stroke-width="2"/>
+    <line x1="237" y1="22" x2="241" y2="22" stroke="#f3c47a" stroke-width="2"/>
+  </svg>`,
+  "texte": "C'est le lundi 5 juillet, à neuf heures du matin. Une voiture traverse le grand pont qui relie le continent à l'île d'Oléron. Dans la voiture, il y a Pierre, sa soeur Nicole et leur amie allemande Steffi. Les parents de Pierre et Nicole ont un hôtel-restaurant : en été, ils travaillent beaucoup et ils ne peuvent pas partir. Alors, les trois jeunes vont passer quinze jours dans un camping, à Boyardville, sans leurs parents. Ils sont vraiment ravis ! Au camping, ils retrouvent leurs amis Marc et Chantal. Pendant le voyage, Steffi observe le paysage avec curiosité. Elle vient d'une ville loin de la côte et elle découvre l'océan Atlantique pour la première fois. Les vagues, les bateaux de pêche et les longues plages de sable : pour elle, tout est magnifique. « Chouette ! » s'écrie-t-elle. « Quelles vacances formidables ! »",
+  "vocab": {
+   "traverse": {
+    "fr": "passe d'un côté à l'autre",
+    "ca": "travessa"
+   },
+   "relie": {
+    "fr": "unit deux endroits ensemble",
+    "ca": "uneix, connecta"
+   },
+   "continent": {
+    "fr": "la grande terre (pas une île)",
+    "ca": "el continent"
+   },
+   "ravis": {
+    "fr": "très, très contents",
+    "ca": "encantats"
+   },
+   "paysage": {
+    "fr": "ce qu'on voit autour de soi (nature, ville)",
+    "ca": "paisatge"
+   },
+   "curiosité": {
+    "fr": "envie de voir et de savoir",
+    "ca": "curiositat"
+   },
+   "côte": {
+    "fr": "le bord de la mer",
+    "ca": "la costa"
+   },
+   "vagues": {
+    "fr": "mouvements de l'eau de la mer",
+    "ca": "onades"
+   },
+   "formidables": {
+    "fr": "excellentes, fantastiques",
+    "ca": "fantàstiques"
+   },
+   "chouette": {
+    "fr": "super, génial ! (langage familier)",
+    "ca": "genial!, xulo!"
+   }
+  },
+  "vmulti": [
+   [
+    "les bateaux de pêche",
+    "bateaux pour attraper du poisson",
+    "barques de pesca"
+   ],
+   [
+    "pour la première fois",
+    "jamais avant ce jour",
+    "per primera vegada"
+   ]
+  ],
+  "q": [
+   {
+    "t": "Pourquoi les parents ne partent-ils pas en vacances ?",
+    "o": [
+     "Ils sont à l'étranger",
+     "Ils travaillent dans leur hôtel-restaurant",
+     "Ils sont malades",
+     "Ils n'aiment pas la mer"
+    ],
+    "c": 1
+   },
+   {
+    "t": "Combien de temps les jeunes vont-ils rester au camping ?",
+    "o": [
+     "Un week-end",
+     "Un mois",
+     "Quinze jours",
+     "Trois jours"
+    ],
+    "c": 2
+   },
+   {
+    "t": "Pourquoi l'océan est-il spécial pour Steffi ?",
+    "o": [
+     "Elle le voit pour la première fois",
+     "Elle a peur de l'eau",
+     "Elle déteste la plage",
+     "Elle y va chaque année"
+    ],
+    "c": 0
+   },
+   {
+    "t": "Que signifie « Chouette ! » quand Steffi voit l'océan ?",
+    "o": [
+     "Elle a peur",
+     "Elle est déçue",
+     "Elle trouve ça super et génial",
+     "Elle veut partir"
+    ],
+    "c": 2
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "titre": "L'anniversaire de Steffi",
+  "resume": "C'est l'anniversaire de Steffi. Ses amis lui offrent des cadeaux, mais les voisins se cachent quand Marc sort son appareil photo. Bizarres, ces voisins…",
+  "svg": `<svg viewBox="0 0 260 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="260" height="110" rx="10" fill="#0e2e3d"/>
+    <!-- tentes camping -->
+    <polygon points="40,75 70,40 100,75" fill="#e8a33d" opacity=".8"/>
+    <polygon points="100,75 130,40 160,75" fill="#7fd1c4" opacity=".7"/>
+    <polygon points="160,75 190,40 220,75" fill="#e6553f" opacity=".6"/>
+    <!-- herba -->
+    <rect x="0" y="74" width="260" height="36" rx="0" fill="#123a4a"/>
+    <path d="M0 74 Q65 68 130 74 T260 74" stroke="#1f6f7a" stroke-width="2" fill="none"/>
+    <!-- bol rouge -->
+    <ellipse cx="200" cy="62" rx="16" ry="8" fill="#e6553f" opacity=".9"/>
+    <ellipse cx="200" cy="59" rx="16" ry="6" fill="#cf4a36"/>
+    <!-- croissant -->
+    <path d="M188 57 Q192 50 200 55 Q192 58 188 57Z" fill="#f3c47a"/>
+    <!-- étoiles -->
+    <circle cx="30" cy="20" r="1.5" fill="#f4ecdd" opacity=".7"/>
+    <circle cx="80" cy="12" r="1" fill="#f4ecdd" opacity=".5"/>
+    <circle cx="140" cy="18" r="2" fill="#f3c47a" opacity=".8"/>
+    <circle cx="230" cy="15" r="1.5" fill="#f4ecdd" opacity=".6"/>
+  </svg>`,
+  "texte": "Le mardi matin, il y a une bonne ambiance au camping : c'est l'anniversaire de Steffi, qui a maintenant quatorze ans. Pour fêter ça, les amis prennent un petit-déjeuner spécial, avec des croissants et du chocolat chaud. Nicole offre un cadeau à son amie : un grand bol rouge. « Tu peux tremper ton croissant dedans, comme nous ! » dit-elle. Steffi est touchée. Marc, lui, veut prendre une photo pour l'album de vacances. Mais, au même moment, leurs deux voisins de tente se lèvent brusquement et disparaissent sous leur toile. « C'est étrange, pense Marc. On dirait qu'ils refusent d'être photographiés. » L'après-midi, les cinq amis font une excursion à Saint-Pierre, la plus grande ville de l'île. Dans un restaurant, ils goûtent des fruits de mer. Steffi, elle, n'aime pas trop les huîtres : elle les offre à ses copains en rigolant. Tout le monde commence à rigoler — même Steffi !",
+  "vocab": {
+   "ambiance": {
+    "fr": "l'atmosphère, le climat entre les gens",
+    "ca": "ambient"
+   },
+   "fêter": {
+    "fr": "célébrer un événement joyeux",
+    "ca": "celebrar"
+   },
+   "tremper": {
+    "fr": "plonger un peu dans un liquide",
+    "ca": "sucar, mullar"
+   },
+   "touchée": {
+    "fr": "émue par un geste gentil",
+    "ca": "emocionada"
+   },
+   "brusquement": {
+    "fr": "d'un coup, très vite",
+    "ca": "bruscament"
+   },
+   "disparaissent": {
+    "fr": "ne sont plus visibles",
+    "ca": "desapareixen"
+   },
+   "toile": {
+    "fr": "le tissu de la tente",
+    "ca": "la tela (de la tenda)"
+   },
+   "étrange": {
+    "fr": "bizarre, curieux",
+    "ca": "estrany"
+   },
+   "refusent": {
+    "fr": "ne veulent pas",
+    "ca": "refusen, no volen"
+   },
+   "excursion": {
+    "fr": "petite sortie touristique",
+    "ca": "excursió"
+   },
+   "goûtent": {
+    "fr": "mangent pour essayer",
+    "ca": "tasten"
+   },
+   "huîtres": {
+    "fr": "coquillages de mer qu'on mange",
+    "ca": "ostres"
+   },
+   "rigoler": {
+    "fr": "rire, s'amuser (langage familier)",
+    "ca": "riure, riure's"
+   }
+  },
+  "vmulti": [
+   [
+    "l'album de vacances",
+    "cahier avec les photos des vacances",
+    "l'àlbum de vacances"
+   ],
+   [
+    "fruits de mer",
+    "animaux marins comestibles",
+    "marisc"
+   ]
+  ],
+  "q": [
+   {
+    "t": "Pourquoi y a-t-il une bonne ambiance ce matin-là ?",
+    "o": [
+     "Il fait très beau",
+     "Les parents arrivent",
+     "C'est l'anniversaire de Steffi",
+     "Ils rentrent chez eux"
+    ],
+    "c": 2
+   },
+   {
+    "t": "Comment réagissent les voisins quand Marc prépare la photo ?",
+    "o": [
+     "Ils disparaissent dans leur tente",
+     "Ils posent pour la photo",
+     "Ils offrent un cadeau",
+     "Ils partent nager"
+    ],
+    "c": 0
+   },
+   {
+    "t": "Que fait Steffi avec ses huîtres ?",
+    "o": [
+     "Elle les mange toutes",
+     "Elle les jette",
+     "Elle les vend",
+     "Elle les offre à ses amis"
+    ],
+    "c": 3
+   },
+   {
+    "t": "Que veut dire « rigoler » à la fin du chapitre ?",
+    "o": [
+     "Manger beaucoup",
+     "Rire et s'amuser",
+     "Se disputer",
+     "Partir en courant"
+    ],
+    "c": 1
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "titre": "Des voisins bizarres",
+  "resume": "La nuit, Steffi voit les deux voisins quitter discrètement le camping et monter dans un bateau sans lumière qui disparaît vers la mer.",
+  "svg": `<svg viewBox="0 0 260 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="260" height="110" rx="10" fill="#050f15"/>
+    <!-- mer nuit -->
+    <path d="M0 78 Q65 70 130 78 T260 78 V110 H0Z" fill="#0e2e3d"/>
+    <path d="M0 90 Q65 83 130 90 T260 90 V110 H0Z" fill="#081a23"/>
+    <!-- lune -->
+    <circle cx="220" cy="22" r="14" fill="#f3c47a" opacity=".7"/>
+    <circle cx="227" cy="18" r="11" fill="#050f15"/>
+    <!-- bateau silhouette -->
+    <path d="M80 78 L100 60 L180 60 L200 78Z" fill="#0a2030"/>
+    <rect x="130" y="48" width="4" height="16" fill="#c8c2b4" opacity=".5"/>
+    <!-- lumière lampe -->
+    <circle cx="102" cy="68" r="4" fill="#f3c47a" opacity=".6"/>
+    <path d="M102 68 L120 55 L135 65" stroke="#f3c47a" stroke-width="1" opacity=".3"/>
+    <!-- silhouettes personnes -->
+    <ellipse cx="115" cy="62" rx="5" ry="8" fill="#081a23"/>
+    <ellipse cx="160" cy="62" rx="5" ry="8" fill="#081a23"/>
+    <!-- étoiles -->
+    <circle cx="20" cy="15" r="1.5" fill="#f4ecdd" opacity=".8"/>
+    <circle cx="60" cy="8" r="1" fill="#f4ecdd" opacity=".6"/>
+    <circle cx="100" cy="20" r="1" fill="#f4ecdd" opacity=".5"/>
+    <circle cx="160" cy="10" r="1.5" fill="#7fd1c4" opacity=".7"/>
+  </svg>`,
+  "texte": "Le soir, les jeunes mettent de la musique et chantent près de la caravane. Soudain, un de leurs voisins arrive, en pyjama, l'air furieux. Il proteste : il veut dormir et il réclame le silence. C'est vraiment surprenant, car il est seulement sept heures du soir ! Plus tard, vers minuit, Steffi n'arrive pas à dormir : elle a un peu mal au ventre. Elle sort de la caravane pour respirer un peu. La nuit est claire et on aperçoit au loin les lumières de l'île d'Aix. Tout à coup, Steffi voit les deux voisins sortir de leur tente sans faire de bruit. Intriguée, elle se cache derrière une voiture et les suit du regard. Sur la plage, un des hommes allume une lampe et fait un signal vers la mer. Quelques minutes après, un petit bateau, sans lumière, s'approche lentement. Les deux hommes montent à bord et disparaissent dans la nuit. « Comme c'est curieux… », murmure Steffi.",
+  "vocab": {
+   "furieux": {
+    "fr": "très en colère",
+    "ca": "furiós"
+   },
+   "réclame": {
+    "fr": "demande avec force",
+    "ca": "reclama, exigeix"
+   },
+   "surprenant": {
+    "fr": "qui étonne, inattendu",
+    "ca": "sorprenent"
+   },
+   "ventre": {
+    "fr": "partie du corps où va la nourriture",
+    "ca": "ventre, panxa"
+   },
+   "respirer": {
+    "fr": "prendre de l'air",
+    "ca": "respirar"
+   },
+   "aperçoit": {
+    "fr": "voit de loin, remarque",
+    "ca": "distingeix, veu de lluny"
+   },
+   "intriguée": {
+    "fr": "curieuse, qui veut comprendre",
+    "ca": "intrigada"
+   },
+   "allume": {
+    "fr": "fait fonctionner une lumière",
+    "ca": "encén"
+   },
+   "murmure": {
+    "fr": "parle tout bas",
+    "ca": "murmura"
+   }
+  },
+  "vmulti": [
+   [
+    "mal au ventre",
+    "douleur dans l'estomac",
+    "mal de panxa"
+   ],
+   [
+    "sans faire de bruit",
+    "en silence total",
+    "sense fer soroll"
+   ],
+   [
+    "montent à bord",
+    "(monter à bord) entrer dans le bateau",
+    "pugen a bord"
+   ]
+  ],
+  "q": [
+   {
+    "t": "Pourquoi le voisin en pyjama est-il furieux ?",
+    "o": [
+     "Il a très faim",
+     "Il veut dormir et réclame le silence",
+     "Il veut chanter avec eux",
+     "Il cherche son chien"
+    ],
+    "c": 1
+   },
+   {
+    "t": "Que fait un des hommes sur la plage ?",
+    "o": [
+     "Il nage dans la mer",
+     "Il pêche des poissons",
+     "Il fait un signal lumineux vers la mer",
+     "Il s'endort sur le sable"
+    ],
+    "c": 2
+   },
+   {
+    "t": "Comment les deux voisins quittent-ils la plage ?",
+    "o": [
+     "Dans un petit bateau sans lumière",
+     "En voiture",
+     "À la nage",
+     "À pied par la plage"
+    ],
+    "c": 0
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "titre": "Jouer au commissaire",
+  "resume": "Les jeunes décident d'espionner les voisins. Marc utilise les jumelles de son oncle et découvre que les hommes se dirigent vers Fort Boyard, un fort isolé en pleine mer.",
+  "svg": `<svg viewBox="0 0 260 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="260" height="110" rx="10" fill="#0e2e3d"/>
+    <!-- mer -->
+    <path d="M0 72 Q65 64 130 72 T260 72 V110 H0Z" fill="#123a4a"/>
+    <!-- fort Boyard loin -->
+    <rect x="110" y="48" width="40" height="30" rx="2" fill="#1f4a5a" opacity=".7"/>
+    <rect x="105" y="44" width="50" height="8" rx="1" fill="#1f6f7a" opacity=".6"/>
+    <rect x="118" y="38" width="8" height="14" rx="1" fill="#1f4a5a" opacity=".8"/>
+    <rect x="134" y="38" width="8" height="14" rx="1" fill="#1f4a5a" opacity=".8"/>
+    <!-- jumelles -->
+    <circle cx="55" cy="55" r="16" fill="#0a1f2b" stroke="#e8a33d" stroke-width="2"/>
+    <circle cx="55" cy="55" r="10" fill="#0e2e3d"/>
+    <circle cx="55" cy="55" r="5" fill="#1f6f7a" opacity=".8"/>
+    <circle cx="55" cy="55" r="2" fill="#7fd1c4" opacity=".6"/>
+    <rect x="68" y="52" width="12" height="6" rx="2" fill="#0a1f2b" stroke="#e8a33d" stroke-width="1.5"/>
+    <circle cx="88" cy="55" r="16" fill="#0a1f2b" stroke="#e8a33d" stroke-width="2"/>
+    <circle cx="88" cy="55" r="10" fill="#0e2e3d"/>
+    <circle cx="88" cy="55" r="5" fill="#1f6f7a" opacity=".8"/>
+    <!-- soleil -->
+    <circle cx="220" cy="22" r="10" fill="#f3c47a" opacity=".8"/>
+  </svg>`,
+  "texte": "Le lendemain, Steffi raconte tout à ses amis. Cette histoire les intrigue beaucoup. Ils décident alors de surveiller leurs voisins, comme de vrais commissaires de police. Ils observent leurs moindres gestes. Au magasin du camping, Steffi et Chantal suivent les deux hommes et les espionnent discrètement. Surprise : les voisins achètent une quantité énorme de nourriture — six baguettes, plusieurs fromages, des kilos de fruits, des bouteilles d'eau et beaucoup de chocolat. « Ça fait vraiment beaucoup pour deux personnes ! » remarque Chantal. La nuit suivante, les hommes repartent encore en mer. Cette fois, Marc emprunte les jumelles de son oncle Jean-Pierre et observe le bateau. Il finit par comprendre leur destination : les voisins se dirigent vers Fort Boyard, un vieux fort isolé au milieu de la mer. Les jeunes sont de plus en plus curieux. Ils veulent absolument découvrir le secret de ces hommes mystérieux.",
+  "vocab": {
+   "intrigue": {
+    "fr": "rend curieux, donne envie de comprendre",
+    "ca": "intriga"
+   },
+   "gestes": {
+    "fr": "mouvements du corps",
+    "ca": "gestos"
+   },
+   "espionnent": {
+    "fr": "observent en cachette",
+    "ca": "espien"
+   },
+   "discrètement": {
+    "fr": "sans se faire remarquer",
+    "ca": "discretament"
+   },
+   "quantité": {
+    "fr": "le nombre, la grandeur d'une chose",
+    "ca": "quantitat"
+   },
+   "énorme": {
+    "fr": "très grand, immense",
+    "ca": "enorme"
+   },
+   "remarque": {
+    "fr": "dit, fait observer",
+    "ca": "comenta, observa"
+   },
+   "emprunte": {
+    "fr": "prend pour un moment et rendra",
+    "ca": "manlleva, demana prestat"
+   },
+   "destination": {
+    "fr": "l'endroit où l'on va",
+    "ca": "destinació"
+   },
+   "isolé": {
+    "fr": "loin de tout, séparé",
+    "ca": "aïllat"
+   }
+  },
+  "vmulti": [
+   [
+    "leurs moindres gestes",
+    "tous leurs petits mouvements",
+    "els seus mínims gestos"
+   ],
+   [
+    "se dirigent vers",
+    "(se diriger vers) aller en direction de",
+    "es dirigeixen cap a"
+   ],
+   [
+    "de plus en plus",
+    "chaque fois davantage",
+    "cada cop més"
+   ]
+  ],
+  "q": [
+   {
+    "t": "Que décident de faire les jeunes ?",
+    "o": [
+     "Appeler leurs parents",
+     "Quitter le camping",
+     "Aider les voisins",
+     "Surveiller leurs voisins comme des détectives"
+    ],
+    "c": 3
+   },
+   {
+    "t": "Qu'est-ce qui surprend les filles au magasin ?",
+    "o": [
+     "Les hommes ne paient jamais",
+     "Les hommes achètent énormément de nourriture",
+     "Les hommes achètent des jouets",
+     "Les hommes volent au magasin"
+    ],
+    "c": 1
+   },
+   {
+    "t": "Grâce à quoi Marc découvre-t-il la destination des voisins ?",
+    "o": [
+     "Avec les jumelles de son oncle",
+     "Avec une carte",
+     "En les suivant à pied",
+     "En leur posant la question"
+    ],
+    "c": 0
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "titre": "Qui va à Fort Boyard ?",
+  "resume": "Marc veut aller au fort avec Pierre, mais pas les filles. Steffi est vexée. Les filles font semblant d'accepter… mais elles ont leur propre plan !",
+  "svg": `<svg viewBox="0 0 260 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="260" height="110" rx="10" fill="#0e2e3d"/>
+    <!-- mer -->
+    <path d="M0 80 Q65 72 130 80 T260 80 V110 H0Z" fill="#123a4a"/>
+    <!-- 5 silhouettes debades -->
+    <g opacity=".9">
+      <!-- garçons fâchés -->
+      <ellipse cx="80" cy="62" rx="6" ry="10" fill="#7fd1c4"/>
+      <circle cx="80" cy="48" r="7" fill="#7fd1c4"/>
+      <ellipse cx="105" cy="62" rx="6" ry="10" fill="#7fd1c4"/>
+      <circle cx="105" cy="48" r="7" fill="#7fd1c4"/>
+      <!-- filles bras croisés -->
+      <ellipse cx="155" cy="62" rx="6" ry="10" fill="#e8a33d"/>
+      <circle cx="155" cy="48" r="7" fill="#e8a33d"/>
+      <ellipse cx="178" cy="62" rx="6" ry="10" fill="#e8a33d"/>
+      <circle cx="178" cy="48" r="7" fill="#e8a33d"/>
+      <ellipse cx="200" cy="62" rx="6" ry="10" fill="#e8a33d"/>
+      <circle cx="200" cy="48" r="7" fill="#e8a33d"/>
+    </g>
+    <!-- bulle de texte -->
+    <rect x="60" y="20" width="80" height="22" rx="8" fill="#0a1f2b" stroke="#e6553f" stroke-width="1.5"/>
+    <polygon points="92,42 85,50 98,42" fill="#0a1f2b"/>
+    <text x="72" y="35" font-family="monospace" font-size="9" fill="#e6553f">C'est dangereux !</text>
+  </svg>`,
+  "texte": "Maintenant, les cinq amis veulent absolument aller à Fort Boyard, eux aussi. Ils peuvent utiliser le petit bateau de l'oncle Jean-Pierre. Mais il y a un problème : ce bateau est trop petit pour cinq personnes. Qui va y aller et qui va rester au camping ? Une discussion commence. Marc déclare : « Je pars seul avec Pierre. C'est trop dangereux pour les filles ! » Chantal proteste aussitôt : elle est déjà allée en mer avec son oncle et elle sait conduire le bateau. Mais Marc refuse de changer d'avis : selon lui, ce n'est pas une aventure pour les filles. Steffi est vexée. Elle trouve cela injuste : en France comme en Allemagne, ce sont toujours les garçons qui décident ! Pourtant, elle ne veut pas se disputer. De plus, elle est fatiguée et a surtout envie de dormir. Alors, les trois filles font semblant d'accepter et rentrent à la caravane.",
+  "vocab": {
+   "déclare": {
+    "fr": "dit clairement et fort",
+    "ca": "declara, afirma"
+   },
+   "aussitôt": {
+    "fr": "tout de suite",
+    "ca": "de seguida"
+   },
+   "conduire": {
+    "fr": "diriger un bateau ou une voiture",
+    "ca": "conduir, pilotar"
+   },
+   "refuse": {
+    "fr": "dit non, n'accepte pas",
+    "ca": "refusa"
+   },
+   "selon": {
+    "fr": "d'après, pour (lui)",
+    "ca": "segons"
+   },
+   "vexée": {
+    "fr": "blessée, fâchée dans son amour-propre",
+    "ca": "ofesa, molesta"
+   },
+   "injuste": {
+    "fr": "qui n'est pas juste",
+    "ca": "injust"
+   },
+   "pourtant": {
+    "fr": "malgré tout, cependant",
+    "ca": "tanmateix"
+   },
+   "fatiguée": {
+    "fr": "qui a besoin de repos",
+    "ca": "cansada"
+   }
+  },
+  "vmulti": [
+   [
+    "changer d'avis",
+    "prendre une autre décision",
+    "canviar d'opinió"
+   ],
+   [
+    "font semblant",
+    "(faire semblant) faire comme si, simuler",
+    "fan veure"
+   ]
+  ],
+  "q": [
+   {
+    "t": "Quel est le problème avec le bateau de l'oncle ?",
+    "o": [
+     "Il n'a pas de moteur",
+     "Il est cassé",
+     "Il est trop petit pour cinq personnes",
+     "Il coûte trop cher"
+    ],
+    "c": 2
+   },
+   {
+    "t": "Pourquoi Chantal proteste-t-elle contre Marc ?",
+    "o": [
+     "Elle sait conduire le bateau et veut venir",
+     "Elle a peur de la mer",
+     "Elle veut rester au camping",
+     "Elle déteste Marc"
+    ],
+    "c": 0
+   },
+   {
+    "t": "Pourquoi les filles font-elles semblant d'accepter ?",
+    "o": [
+     "Elles ont vraiment peur",
+     "Elles ne veulent pas se disputer",
+     "Elles sont d'accord avec Marc",
+     "Elles n'aiment pas les bateaux"
+    ],
+    "c": 1
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "titre": "Les filles partent seules",
+  "resume": "Les filles prennent en secret le bateau de l'oncle Jean-Pierre et partent la nuit vers Fort Boyard. Elles cachent leur bateau sous des algues et entrent dans le fort.",
+  "svg": `<svg viewBox="0 0 260 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="260" height="110" rx="10" fill="#050f15"/>
+    <!-- mer nuit -->
+    <path d="M0 75 Q65 67 130 75 T260 75 V110 H0Z" fill="#0e2e3d"/>
+    <path d="M0 88 Q65 82 130 88 T260 88 V110 H0Z" fill="#081a23"/>
+    <!-- fort Boyard imposant -->
+    <rect x="155" y="30" width="80" height="55" rx="3" fill="#1a3a4a"/>
+    <rect x="150" y="26" width="90" height="10" rx="2" fill="#1f6f7a" opacity=".7"/>
+    <rect x="163" y="18" width="12" height="18" rx="2" fill="#1a3a4a"/>
+    <rect x="210" y="18" width="12" height="18" rx="2" fill="#1a3a4a"/>
+    <rect x="173" y="55" width="14" height="30" rx="2" fill="#0a1f2b"/>
+    <circle cx="180" cy="55" r="3" fill="#f3c47a" opacity=".5"/>
+    <!-- barque 3 filles -->
+    <path d="M30 78 Q60 68 95 75 L90 83 Q60 85 35 83Z" fill="#1f4a5a"/>
+    <ellipse cx="50" cy="72" rx="4" ry="7" fill="#e8a33d"/>
+    <ellipse cx="62" cy="71" rx="4" ry="7" fill="#e8a33d"/>
+    <ellipse cx="74" cy="72" rx="4" ry="7" fill="#e8a33d"/>
+    <!-- lune -->
+    <circle cx="30" cy="20" r="11" fill="#f3c47a" opacity=".6"/>
+    <circle cx="36" cy="16" r="9" fill="#050f15"/>
+  </svg>`,
+  "texte": "Mais les filles ont leur propre plan ! À dix heures et demie du soir, pendant que les garçons surveillent la tente des voisins, Chantal, Nicole et Steffi descendent en secret jusqu'au petit port. Chantal a pris la clé du bateau dans la poche du jean de son frère. Sans faire de bruit, les trois amies montent à bord et démarrent le moteur. Elles partent seules vers Fort Boyard, dans l'obscurité. Un quart d'heure plus tard, elles aperçoivent les grands murs du fort qui sortent de la mer. Mais comment entrer ? Elles ne veulent pas prendre le grand escalier, car c'est par là que les hommes arrivent. Elles cherchent un long moment et finissent par trouver une petite porte, du côté de l'île d'Oléron. Prudentes, elles cachent leur bateau sous des algues, pour que personne ne le voie. Puis, le coeur battant, elles entrent dans le fort.",
+  "vocab": {
+   "propre": {
+    "fr": "qui appartient à elles (leur plan à elles)",
+    "ca": "propi"
+   },
+   "poche": {
+    "fr": "petit sac dans un vêtement",
+    "ca": "butxaca"
+   },
+   "démarrent": {
+    "fr": "font partir le moteur",
+    "ca": "engeguen, arrenquen"
+   },
+   "obscurité": {
+    "fr": "le noir, l'absence de lumière",
+    "ca": "foscor"
+   },
+   "aperçoivent": {
+    "fr": "voient de loin",
+    "ca": "distingeixen"
+   },
+   "murs": {
+    "fr": "grandes parois d'un bâtiment",
+    "ca": "murs, parets"
+   },
+   "escalier": {
+    "fr": "marches pour monter ou descendre",
+    "ca": "escala"
+   },
+   "prudentes": {
+    "fr": "qui font attention au danger",
+    "ca": "prudents"
+   },
+   "cachent": {
+    "fr": "mettent à l'abri des regards",
+    "ca": "amaguen"
+   }
+  },
+  "vmulti": [
+   [
+    "en secret",
+    "sans que personne le sache",
+    "d'amagat"
+   ],
+   [
+    "le coeur battant",
+    "très ému et nerveux",
+    "amb el cor bategant"
+   ],
+   [
+    "un quart d'heure",
+    "quinze minutes",
+    "un quart d'hora"
+   ]
+  ],
+  "q": [
+   {
+    "t": "Comment les filles arrivent-elles à prendre le bateau ?",
+    "o": [
+     "Elles demandent à l'oncle",
+     "Elles louent un bateau",
+     "Elles le volent à un pêcheur",
+     "Chantal a pris la clé dans le jean de son frère"
+    ],
+    "c": 3
+   },
+   {
+    "t": "Pourquoi évitent-elles le grand escalier ?",
+    "o": [
+     "C'est par là que les hommes arrivent",
+     "Il est cassé",
+     "Il est trop haut",
+     "Il est fermé à clé"
+    ],
+    "c": 0
+   },
+   {
+    "t": "Que font les filles avec leur bateau ?",
+    "o": [
+     "Elles l'attachent au port",
+     "Elles le laissent au large",
+     "Elles le cachent sous des algues",
+     "Elles le vendent"
+    ],
+    "c": 2
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "titre": "Le secret du fort",
+  "resume": "Les filles découvrent que les voisins sont des faux-monnayeurs ! Enfermées, Steffi garde son sang-froid et écrit un numéro de téléphone secret sur le mur.",
+  "svg": `<svg viewBox="0 0 260 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="260" height="110" rx="10" fill="#08141a"/>
+    <!-- murs du fort -->
+    <rect x="0" y="0" width="50" height="110" fill="#0f2a36"/>
+    <rect x="210" y="0" width="50" height="110" fill="#0f2a36"/>
+    <!-- billets faux -->
+    <rect x="80" y="35" width="50" height="28" rx="3" fill="#2a5a3a" opacity=".8" transform="rotate(-5 80 35)"/>
+    <rect x="88" y="33" width="50" height="28" rx="3" fill="#1f6f3a" opacity=".7" transform="rotate(2 88 33)"/>
+    <rect x="96" y="31" width="50" height="28" rx="3" fill="#2a7a42" opacity=".9"/>
+    <text x="104" y="50" font-family="monospace" font-size="10" fill="#7fd1c4" opacity=".8">$100</text>
+    <!-- machine -->
+    <rect x="155" y="40" width="55" height="35" rx="4" fill="#1a3040" stroke="#7fd1c4" stroke-width="1" opacity=".7"/>
+    <rect x="162" y="48" width="14" height="20" rx="2" fill="#0a1f2b"/>
+    <circle cx="186" cy="52" r="5" fill="#e8a33d" opacity=".6"/>
+    <circle cx="196" cy="58" r="3" fill="#7fd1c4" opacity=".5"/>
+    <!-- Steffi écrit sur le mur -->
+    <text x="20" y="65" font-family="monospace" font-size="8" fill="#7fd1c4" opacity=".6">+33 6 12…</text>
+    <line x1="15" y1="68" x2="45" y2="68" stroke="#7fd1c4" stroke-width="1" opacity=".4"/>
+    <!-- torche lumière -->
+    <path d="M130 0 L80 80" stroke="#f3c47a" stroke-width="1" opacity=".08"/>
+    <circle cx="130" cy="5" r="8" fill="#f3c47a" opacity=".2"/>
+  </svg>`,
+  "texte": "À l'intérieur, le fort est sombre et silencieux. Les filles montent prudemment un grand escalier. Soudain, elles entendent des bruits : les trois hommes arrivent ! Prises de panique, les filles essaient de se cacher, mais les hommes les découvrent. Steffi remarque un détail important : les voisins parlent entre eux en allemand. Les hommes poussent les filles dans une grande salle et les enferment à clé. Là, sur une table, il y a une étrange machine et des piles de faux billets de cent dollars. Tout devient clair : les voisins sont des faux-monnayeurs ! C'est extrêmement dangereux. Mais Steffi garde son sang-froid. Elle se souvient que, dans les films policiers, les détectives laissent toujours des indices. Discrètement, elle prend une pierre et écrit un numéro de téléphone sur le mur. C'est le numéro que les gangsters ont prononcé à voix haute, sans se méfier des trois filles.",
+  "vocab": {
+   "sombre": {
+    "fr": "avec peu de lumière",
+    "ca": "fosc"
+   },
+   "silencieux": {
+    "fr": "où il n'y a pas de bruit",
+    "ca": "silenciós"
+   },
+   "prudemment": {
+    "fr": "avec attention, sans risque",
+    "ca": "amb prudència"
+   },
+   "panique": {
+    "fr": "très grande peur soudaine",
+    "ca": "pànic"
+   },
+   "découvrent": {
+    "fr": "trouvent par surprise",
+    "ca": "descobreixen"
+   },
+   "détail": {
+    "fr": "petit élément précis",
+    "ca": "detall"
+   },
+   "enferment": {
+    "fr": "ferment à clé pour bloquer",
+    "ca": "tanquen amb clau"
+   },
+   "piles": {
+    "fr": "tas de choses posées l'une sur l'autre",
+    "ca": "piles, munts"
+   },
+   "indices": {
+    "fr": "petites preuves qui aident à comprendre",
+    "ca": "indicis, pistes"
+   },
+   "prononcé": {
+    "fr": "dit à voix haute",
+    "ca": "pronunciat, dit"
+   }
+  },
+  "vmulti": [
+   [
+    "des faux-monnayeurs",
+    "personnes qui fabriquent de la fausse monnaie",
+    "falsificadors de moneda"
+   ],
+   [
+    "garde son sang-froid",
+    "(garder son sang-froid) rester calme dans le danger",
+    "manté la sang freda"
+   ],
+   [
+    "à voix haute",
+    "en parlant fort",
+    "en veu alta"
+   ],
+   [
+    "se méfier",
+    "ne pas faire confiance",
+    "desconfiar"
+   ]
+  ],
+  "q": [
+   {
+    "t": "Quel détail important Steffi remarque-t-elle ?",
+    "o": [
+     "Les hommes portent des armes",
+     "Les hommes parlent allemand entre eux",
+     "Les hommes sont français",
+     "Les hommes dorment profondément"
+    ],
+    "c": 1
+   },
+   {
+    "t": "Que trouvent les filles dans la salle ?",
+    "o": [
+     "Une machine et des faux billets de cent dollars",
+     "Un trésor ancien",
+     "Des poissons",
+     "Des paquets de drogue"
+    ],
+    "c": 0
+   },
+   {
+    "t": "Que fait Steffi avec une pierre ?",
+    "o": [
+     "Elle casse la porte",
+     "Elle se cache sous la table",
+     "Elle écrit un numéro de téléphone sur le mur",
+     "Elle attaque un homme"
+    ],
+    "c": 2
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "titre": "Le sauvetage et la récompense",
+  "resume": "La police arrive et arrête les gangsters. Grâce à Steffi, tout le réseau est démantelé. Les cinq amis reçoivent une récompense de 2000 dollars — quelle aventure !",
+  "svg": `<svg viewBox="0 0 260 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="260" height="110" rx="10" fill="#0e2e3d"/>
+    <!-- lumières police -->
+    <circle cx="40" cy="30" r="18" fill="#e6553f" opacity=".15"/>
+    <circle cx="40" cy="30" r="10" fill="#e6553f" opacity=".3"/>
+    <circle cx="220" cy="30" r="18" fill="#7fd1c4" opacity=".15"/>
+    <circle cx="220" cy="30" r="10" fill="#7fd1c4" opacity=".3"/>
+    <!-- 5 silhouettes fêtant -->
+    <ellipse cx="80" cy="72" rx="6" ry="11" fill="#7fd1c4"/>
+    <circle cx="80" cy="57" r="7" fill="#7fd1c4"/>
+    <ellipse cx="103" cy="70" rx="6" ry="11" fill="#7fd1c4"/>
+    <circle cx="103" cy="55" r="7" fill="#7fd1c4"/>
+    <ellipse cx="130" cy="68" rx="6" ry="11" fill="#e8a33d"/>
+    <circle cx="130" cy="53" r="8" fill="#e8a33d"/>
+    <!-- bras levés -->
+    <line x1="80" y1="64" x2="70" y2="52" stroke="#7fd1c4" stroke-width="3" stroke-linecap="round"/>
+    <line x1="130" y1="60" x2="120" y2="46" stroke="#e8a33d" stroke-width="3" stroke-linecap="round"/>
+    <line x1="130" y1="60" x2="142" y2="46" stroke="#e8a33d" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="158" cy="70" rx="6" ry="11" fill="#e8a33d"/>
+    <circle cx="158" cy="55" r="7" fill="#e8a33d"/>
+    <ellipse cx="180" cy="72" rx="6" ry="11" fill="#e8a33d"/>
+    <circle cx="180" cy="57" r="7" fill="#e8a33d"/>
+    <!-- étoiles confetti -->
+    <circle cx="55" cy="20" r="3" fill="#f3c47a" opacity=".8"/>
+    <circle cx="100" cy="15" r="2" fill="#7fd1c4" opacity=".7"/>
+    <circle cx="150" cy="18" r="3" fill="#e8a33d" opacity=".8"/>
+    <circle cx="195" cy="12" r="2" fill="#e6553f" opacity=".7"/>
+    <circle cx="230" cy="22" r="3" fill="#f3c47a" opacity=".6"/>
+    <text x="95" y="100" font-family="serif" font-size="11" fill="#e8a33d" opacity=".8">$2000 🎉</text>
+  </svg>`,
+  "texte": "Peu après, un des hommes, Kurt, revient dans la salle avec un revolver. Il menace les filles et veut les faire disparaître. Les trois amies sont terrorisées. Mais Steffi a une idée pour gagner du temps : elle se met à parler en allemand avec Kurt. Surpris, l'homme l'écoute et hésite un instant. À ce moment précis, on entend une voix forte : « Police ! Ne bougez plus ! » Des flics font irruption dans la salle et arrêtent aussitôt les gangsters. « Les flics ! » crie Kurt, mais il est trop tard. Plus tard, le commissaire explique toute l'affaire : grâce au numéro écrit sur le mur par Steffi, la police a pu arrêter le chef de la bande, caché à La Rochelle. Les voisins faisaient partie d'un réseau de faux-monnayeurs recherché par Interpol depuis longtemps. Pour les remercier, les jeunes reçoivent une belle récompense de deux mille dollars. Quelle aventure inoubliable ! Et les filles, très fières d'elles, décident de partager l'argent avec les garçons.",
+  "vocab": {
+   "menace": {
+    "fr": "fait peur en promettant un mal",
+    "ca": "amenaça"
+   },
+   "terrorisées": {
+    "fr": "qui ont très, très peur",
+    "ca": "aterrides"
+   },
+   "hésite": {
+    "fr": "ne sait pas quoi décider",
+    "ca": "dubta"
+   },
+   "précis": {
+    "fr": "exact, sans erreur",
+    "ca": "precís, exacte"
+   },
+   "affaire": {
+    "fr": "toute l'histoire, le problème entier",
+    "ca": "el cas, l'assumpte"
+   },
+   "réseau": {
+    "fr": "groupe organisé de personnes",
+    "ca": "xarxa"
+   },
+   "recherché": {
+    "fr": "que la police veut trouver",
+    "ca": "buscat per la policia"
+   },
+   "inoubliable": {
+    "fr": "qu'on n'oubliera jamais",
+    "ca": "inoblidable"
+   },
+   "fières": {
+    "fr": "contentes et satisfaites d'elles-mêmes",
+    "ca": "orgulloses"
+   },
+   "partager": {
+    "fr": "diviser en parts pour donner",
+    "ca": "compartir"
+   },
+   "flics": {
+    "fr": "policiers (langage familier)",
+    "ca": "policies (argot)"
+   }
+  },
+  "vmulti": [
+   [
+    "gagner du temps",
+    "retarder pour attendre de l'aide",
+    "guanyar temps"
+   ],
+   [
+    "font irruption",
+    "(faire irruption) entrer brusquement par surprise",
+    "irrompen"
+   ],
+   [
+    "faisaient partie",
+    "(faire partie de) appartenir à un groupe",
+    "formaven part"
+   ]
+  ],
+  "q": [
+   {
+    "t": "Comment Steffi gagne-t-elle du temps face à Kurt ?",
+    "o": [
+     "Elle se met à pleurer",
+     "Elle se met à parler allemand avec lui",
+     "Elle saute par la fenêtre",
+     "Elle attaque Kurt"
+    ],
+    "c": 1
+   },
+   {
+    "t": "Grâce à quoi la police arrête-t-elle le chef de la bande ?",
+    "o": [
+     "Une photo des hommes",
+     "Un témoin du camping",
+     "Le bateau des filles",
+     "Le numéro de téléphone écrit sur le mur"
+    ],
+    "c": 3
+   },
+   {
+    "t": "Que décident de faire les filles avec la récompense ?",
+    "o": [
+     "La partager avec les garçons",
+     "La garder pour elles seules",
+     "La donner à l'oncle",
+     "L'utiliser pour voyager"
+    ],
+    "c": 0
+   },
+   {
+    "t": "Que signifie « les flics » dans ce chapitre ?",
+    "o": [
+     "Les gangsters",
+     "Les policiers (mot familier)",
+     "Les amis de Steffi",
+     "Les gardes du fort"
+    ],
+    "c": 1
+   }
+  ]
+ }
+];
+
+const ACT = {
+ match:{titre:"Vocabulaire — relie les mots",hint:"Le français des jeunes ! Relie chaque mot familier à son sens.",
+   pairs:[
+     {l:"chouette !",c:"super, génial",opts:["super, génial","un policier","un fou","rire"]},
+     {l:"rigoler",c:"rire",opts:["super, génial","un policier","un fou","rire"]},
+     {l:"sympa",c:"sympathique, gentil",opts:["sympathique, gentil","triste","un voleur","fatigué"]},
+     {l:"dingue",c:"fou, bizarre",opts:["sympathique, gentil","fou, bizarre","content","petit"]},
+     {l:"un flic",c:"un policier",opts:["un policier","un ami","un voisin","un touriste"]},
+     {l:"les jumelles",c:"un instrument pour voir de loin",opts:["un instrument pour voir de loin","une voiture","une maison","un bateau"]}
+   ]},
+ tf:{titre:"Vrai ou Faux ?",hint:"Lis bien et choisis Vrai ou Faux.",
+   items:[
+     {t:"Steffi vient d'Allemagne.",c:true},
+     {t:"Les voisins sont de simples pêcheurs.",c:false},
+     {t:"Les trois filles vont au fort avec les garçons.",c:false},
+     {t:"Fort Boyard se trouve en pleine mer.",c:true},
+     {t:"Steffi parle allemand avec Kurt.",c:true},
+     {t:"À la fin, les jeunes reçoivent une récompense.",c:true}
+   ]},
+ trous:{titre:"Texte à trous",hint:"Complète chaque phrase avec le bon mot de la liste.",
+   banque:["ans","jumelles","billets","numéro","police"],
+   phrases:[
+     {a:"Steffi a quatorze",c:"ans",b:"."},
+     {a:"Marc observe le bateau avec ses",c:"jumelles",b:"."},
+     {a:"Les hommes fabriquent de faux",c:"billets",b:" de cent dollars."},
+     {a:"Steffi écrit un",c:"numéro",b:" de téléphone sur le mur."},
+     {a:"À la fin, la",c:"police",b:" arrête les gangsters."}
+   ]},
+ quiz:{titre:"Quiz général de l'histoire",hint:"Six questions sur toute l'histoire.",
+   items:[
+     {t:"Combien de jeunes passent les vacances ensemble ?",o:["Cinq","Trois","Deux","Dix"],c:0},
+     {t:"Sur quelle île sont-ils ?",o:["L'île d'Oléron","La Corse","L'île de Ré","Tahiti"],c:0},
+     {t:"Que sont les voisins mystérieux ?",o:["Des faux-monnayeurs","Des pêcheurs","Des touristes","Des chanteurs"],c:0},
+     {t:"Comment s'appelle le fort ?",o:["Fort Boyard","Fort Alamo","Fort Knox","Fort Vauban"],c:0},
+     {t:"Qui sauve les filles à la fin ?",o:["La police","Les parents","Un chien","Personne"],c:0},
+     {t:"Qui donne la récompense ?",o:["Interpol","L'école","Le camping","La télévision"],c:0}
+   ]}
+};
+
+/* ====================== ÉTAT ====================== */
+const student={prenom:"",nom:""};
+const chapterDone=new Set();
+const chapterRead=new Set();
+const compResults={};
+const actResults={};
+const selfEval={};
+let redacText='';
+let voices=[],currentUtter=null,playingBtn=null,readSpans=[];
+let readTimerInterval=null,readTimerStart=null,readTimerDuration=0;
+
+/* sauvegarde entre les sessions (dégrade en silence si indisponible) */
+const STORE_KEY='dvm_progress_v1';
+function saveState(){try{localStorage.setItem(STORE_KEY,JSON.stringify({student,chapterDone:[...chapterDone],chapterRead:[...chapterRead],compResults,actResults,selfEval,redacText}));}catch(e){}}
+function loadState(){try{const r=localStorage.getItem(STORE_KEY);return r?JSON.parse(r):null;}catch(e){return null;}}
+function clearState(){try{localStorage.removeItem(STORE_KEY);}catch(e){}}
+function sevEmoji(id){return selfEval[id]==='facile'?' 😀':selfEval[id]==='moyen'?' 😐':selfEval[id]==='difficile'?' 😟':'';}
+
+/* ====================== COVER ====================== */
+const fp=document.getElementById('f-prenom'),fn=document.getElementById('f-nom'),btnStart=document.getElementById('btn-start');
+function checkName(){btnStart.disabled=!(fp.value.trim()&&fn.value.trim());}
+fp.oninput=fn.oninput=checkName;
+function enterApp(){
+  document.getElementById('cover').style.display='none';
+  document.getElementById('app').style.display='block';
+  document.getElementById('student-tag').innerHTML='Élève :<br><b>'+esc(student.prenom+' '+student.nom)+'</b>';
+  document.getElementById('btnBarReset').onclick=()=>{
+    if(confirm('Recommencer à zéro ? Toute la progression de '+student.prenom+' '+student.nom+' sera effacée définitivement.')){
+      clearState();location.reload();
+    }
+  };
+  window.scrollTo(0,0);
+  buildChapters();checkUnlock();
+  // open the first available chapter (done or in progress, not locked)
+  const firstOpen=CHAPTERS.find(ch=>!chapterDone.has(ch.id)&&isChapterUnlocked(ch.id))||CHAPTERS[0];
+  openChapter(firstOpen.id);
+  buildActivities();renderResults();
+  saveState();
+}
+btnStart.onclick=()=>{
+  student.prenom=fp.value.trim();student.nom=fn.value.trim();
+  chapterDone.clear();
+  for(const k in compResults)delete compResults[k];
+  for(const k in actResults)delete actResults[k];
+  for(const k in selfEval)delete selfEval[k];
+  clearState();
+  enterApp();
+};
+/* reprise d'une session précédente */
+(function initResume(){
+  const saved=loadState();
+  if(saved&&saved.student&&saved.student.prenom){
+    fp.value=saved.student.prenom;fn.value=saved.student.nom;checkName();
+    const done=(saved.chapterDone||[]).length;
+    const bar=document.createElement('div');bar.className='resume-bar';
+    bar.innerHTML='👋 Bon retour, <b>'+esc(saved.student.prenom+' '+saved.student.nom)+'</b> !'+
+      '<span class="rb-sub">Tu as déjà terminé '+done+' / 8 chapitres.</span>'+
+      '<div class="rb-btns"><button class="rb-go" id="rbGo">Reprendre ma lecture →</button>'+
+      '<button class="rb-reset" id="rbReset">Recommencer à zéro</button></div>';
+    const cover=document.getElementById('cover');const card=document.querySelector('.name-card');
+    cover.insertBefore(bar,card);
+    document.getElementById('rbGo').onclick=()=>{
+      Object.assign(student,saved.student);
+      chapterDone.clear();(saved.chapterDone||[]).forEach(x=>chapterDone.add(x));
+      chapterRead.clear();(saved.chapterRead||[]).forEach(x=>chapterRead.add(x));
+      Object.assign(compResults,saved.compResults||{});
+      Object.assign(actResults,saved.actResults||{});
+      Object.assign(selfEval,saved.selfEval||{});
+      redacText=saved.redacText||'';
+      enterApp();
+    };
+    document.getElementById('rbReset').onclick=()=>{clearState();bar.remove();fp.value='';fn.value='';checkName();};
+  }
+})();
+
+/* ====================== UTIL ====================== */
+function esc(s){return (s+'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function norm(w){return w.toLowerCase().replace(/^[«»"'(]+|[.,;:!?»«")]+$/g,'').replace(/^(l|d|j|n|m|t|s|qu)['']/,'');}
+
+/* ====================== TABS ====================== */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  if(t.disabled)return;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById('view-'+t.dataset.view).classList.add('active');
+  if(t.dataset.view==='resultats')renderResults();
+  stopAudio();window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ====================== CHAPITRES ====================== */
+function isChapterUnlocked(id){
+  if(id===1)return true; // ch1 always open after starting
+  return chapterDone.has(id-1);
+}
+
+function buildChapters(){
+  const wrap=document.getElementById('chapter-chips');wrap.innerHTML='';
+  CHAPTERS.forEach(ch=>{
+    const unlocked=isChapterUnlocked(ch.id);
+    const b=document.createElement('button');
+    b.className='chip'+(chapterDone.has(ch.id)?' done':'')+(unlocked?'':' locked');
+    b.id='chip-'+ch.id;
+    b.innerHTML='<span class="dot"></span> '+ch.id+'. '+esc(ch.titre)+
+      (unlocked?'<span class="sev">'+sevEmoji(ch.id)+'</span>':'<span class="lock-ico">🔒</span>');
+    b.onclick=()=>openChapter(ch.id);
+    wrap.appendChild(b);
+  });
+  updateProgress();
+}
+
+function openChapter(id){
+  stopAudio(); // also resets isPaused
+  isPaused=false;
+  // si el capítol no està desbloquejat, mostra pantalla de bloqueig
+  if(!isChapterUnlocked(id)){
+    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+    document.getElementById('chip-'+id).classList.add('active');
+    const zone=document.getElementById('reader-zone');
+    zone.innerHTML='';
+    const prevCh=CHAPTERS.find(c=>c.id===id-1);
+    const lock=document.createElement('div');lock.className='ch-locked';
+    lock.innerHTML=
+      '<div class="cl-icon">🔒</div>'+
+      '<h3>Chapitre '+id+' — '+esc(CHAPTERS.find(c=>c.id===id).titre)+'</h3>'+
+      '<p>Ce chapitre se débloque quand tu as terminé le chapitre précédent.</p>'+
+      '<span class="cl-prev">← Termine d\'abord : Ch.'+  (id-1)+' — '+esc(prevCh.titre)+'</span>';
+    zone.appendChild(lock);
+    return;
+  }
+  document.getElementById('chip-'+id).classList.add('active');
+  const ch=CHAPTERS.find(c=>c.id===id);
+  const zone=document.getElementById('reader-zone');
+  zone.innerHTML='';
+
+  const reader=document.createElement('div');reader.className='reader';
+  reader.innerHTML='<div class="ch-num">Chapitre '+id+' / 8</div><h3>'+esc(ch.titre)+'</h3>';
+
+  // il·lustració
+  const illus=document.createElement('div');illus.className='ch-illustration';
+  illus.innerHTML=ch.svg;
+  reader.appendChild(illus);
+
+  // barra de scroll (per al desbloqueig)
+  const scrollWrap=document.createElement('div');scrollWrap.className='scroll-progress-wrap';
+  const scrollBar=document.createElement('div');scrollBar.className='scroll-progress-bar';
+  scrollWrap.appendChild(scrollBar);
+  reader.appendChild(scrollWrap);
+
+  // audio row
+  const speechOk=('speechSynthesis' in window);
+  const arow=document.createElement('div');arow.className='audio-row';
+  if(speechOk){
+    arow.innerHTML='<button class="btn-audio" id="audioBtn">▶ Écouter le texte</button>';
+  }else{
+    arow.innerHTML='🔇 L\'audio n\'est pas disponible sur ce navigateur. Lis le texte tranquillement.';
+  }
+  reader.appendChild(arow);
+
+  // story with word spans + gloss
+  const story=document.createElement('div');story.className='story';story.id='story';
+  readSpans=[];
+  const parts=ch.texte.split(/(\s+)/);
+  parts.forEach(p=>{
+    if(/^\s+$/.test(p)){story.appendChild(document.createTextNode(p));return;}
+    const sp=document.createElement('span');sp.className='w';sp.textContent=p;
+    const key=norm(p);
+    if(ch.vocab[key]){
+      sp.classList.add('gloss');
+      sp.onclick=(e)=>showGloss(e,key,ch.vocab[key]);
+    }
+    readSpans.push(sp);story.appendChild(sp);
+  });
+  reader.appendChild(story);
+  applyPhraseGloss(ch);
+
+  // comprehension — wrapped in a lock container
+  const comp=document.createElement('div');comp.className='comp';
+  comp.innerHTML='<h4>❓ Compréhension</h4>';
+
+  // questions (built but hidden behind overlay until unlocked)
+  const qWrap=document.createElement('div');qWrap.className='comp-lock';
+  ch.q.forEach((q,qi)=>{
+    const qd=document.createElement('div');qd.className='q';
+    qd.innerHTML='<div class="qt">'+(qi+1)+'. '+esc(q.t)+'</div>';
+    const opts=document.createElement('div');opts.className='opts';
+    q.o.forEach((o,oi)=>{
+      const ob=document.createElement('button');ob.className='opt';ob.textContent=o;
+      ob.onclick=()=>answerComp(ch,qi,oi,opts,q);
+      opts.appendChild(ob);
+    });
+    qd.appendChild(opts);qWrap.appendChild(qd);
+  });
+  const fin=document.createElement('div');fin.className='ch-finish';
+  fin.innerHTML='<button class="btn-finish" id="finishBtn" disabled>✓ Terminer ce chapitre</button><span class="finish-msg" id="finMsg"></span>';
+  qWrap.appendChild(fin);
+
+  // overlay (shown unless already read)
+  const alreadyRead=chapterRead.has(ch.id)||chapterDone.has(ch.id);
+  const wordCount=ch.texte.split(/\s+/).length;
+  const minReadSecs=Math.round(wordCount/4); // ~240 wpm, generous minimum
+  if(!alreadyRead){
+    const ov=document.createElement('div');ov.className='comp-lock-overlay';ov.id='comp-overlay';
+    if(speechOk){
+      ov.innerHTML=
+        '<div class="comp-lock-icon">🎧</div>'+
+        '<p class="comp-lock-title">Écoute ou lis le texte d\'abord</p>'+
+        '<p class="comp-lock-sub">Appuie sur <b>Écouter le texte</b> et écoute jusqu\'à la fin — ou lis le texte jusqu\'en bas (min. '+minReadSecs+' sec). Les questions se débloquent ensuite.</p>'+
+        '<div class="comp-lock-timer" id="lockTimer">En train de lire… <span class="tbar"><span class="tbar-fill" id="timerFill"></span></span></div>';
+    }else{
+      ov.innerHTML=
+        '<div class="comp-lock-icon">📖</div>'+
+        '<p class="comp-lock-title">Lis d\'abord le texte</p>'+
+        '<p class="comp-lock-sub">Fais défiler le texte jusqu\'à la fin pour débloquer les questions.</p>'+
+        '<button class="btn-read" id="btnRead">✓ J\'ai lu ce chapitre</button>';
+    }
+    qWrap.appendChild(ov);
+    if(!speechOk){
+      setTimeout(()=>{const b=document.getElementById('btnRead');if(b)b.onclick=()=>unlockComp(ch.id);},0);
+    }
+  }
+
+  comp.appendChild(qWrap);
+
+  // auto-évaluation
+  const se=document.createElement('div');se.className='selfeval';
+  se.innerHTML='<span class="se-label">🧭 Auto-évaluation — ce chapitre était :</span>'+
+    '<span class="se-btns">'+
+    '<button class="se-btn" data-v="facile">😀 Facile</button>'+
+    '<button class="se-btn" data-v="moyen">😐 Moyen</button>'+
+    '<button class="se-btn" data-v="difficile">😟 Difficile</button></span>';
+  se.querySelectorAll('.se-btn').forEach(b=>{
+    if(selfEval[ch.id]===b.dataset.v)b.classList.add('sel');
+    b.onclick=()=>{
+      selfEval[ch.id]=b.dataset.v;
+      se.querySelectorAll('.se-btn').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+      const sv=document.getElementById('chip-'+ch.id).querySelector('.sev');if(sv)sv.textContent=sevEmoji(ch.id);
+      saveState();renderResults();
+    };
+  });
+  comp.appendChild(se);
+
+  // summary card (visible after chapter is marked done)
+  const sc=document.createElement('div');sc.className='ch-summary-card';sc.id='summary-card-'+ch.id;
+  const isLast=ch.id===CHAPTERS.length;
+  sc.innerHTML=
+    '<div class="cs-label">📖 Dans ce chapitre</div>'+
+    '<div class="cs-text">'+esc(ch.resume)+'</div>'+
+    '<div class="cs-next">'+
+    (isLast
+      ? '<span class="cs-done-msg">✓ Tu as terminé tous les chapitres ! Les activités sont maintenant débloquées.</span>'
+      : '<button class="btn-next-ch" id="btnNextCh-'+ch.id+'">Lire le chapitre '+(ch.id+1)+' →</button>')+
+    '</div>';
+  if(chapterDone.has(ch.id))sc.classList.add('show');
+  comp.appendChild(sc);
+
+  reader.appendChild(comp);
+
+  zone.appendChild(reader);
+
+  // prev / next navigation
+  const nav=document.createElement('div');nav.className='ch-nav';
+  const prevBtn=document.createElement('button');prevBtn.className='btn-ch-prev';
+  const nextBtn=document.createElement('button');nextBtn.className='btn-ch-next';
+  if(id>1){prevBtn.innerHTML='← Ch.'+(id-1);prevBtn.onclick=()=>openChapter(id-1);}
+  else{prevBtn.disabled=true;prevBtn.innerHTML='← Début';}
+  if(id<CHAPTERS.length){
+    const nextUnlocked=isChapterUnlocked(id+1);
+    nextBtn.innerHTML='Ch.'+(id+1)+' →';
+    if(nextUnlocked){nextBtn.onclick=()=>openChapter(id+1);}
+    else{nextBtn.disabled=true;nextBtn.title='Termine ce chapitre pour débloquer le suivant';}
+  }else{nextBtn.disabled=true;nextBtn.innerHTML='Fin →';}
+  nav.appendChild(prevBtn);nav.appendChild(nextBtn);
+  reader.appendChild(nav);
+
+  // restore prior answers
+  if(compResults[id]){
+    compResults[id].details.forEach((d,qi)=>{
+      const opts=comp.querySelectorAll('.opts')[qi];
+      const btns=opts.querySelectorAll('.opt');
+      btns.forEach((b,oi)=>{b.disabled=true;if(oi===ch.q[qi].c)b.classList.add('correct');if(oi===d.givenIdx&&!d.ok)b.classList.add('wrong');});
+    });
+  }
+  refreshFinish(ch);
+
+  if(speechOk){document.getElementById('audioBtn').onclick=()=>toggleAudio(ch);populateVoices();}
+
+  // wire summary card next button
+  const nextChBtn=document.getElementById('btnNextCh-'+ch.id);
+  if(nextChBtn)nextChBtn.onclick=()=>openChapter(ch.id+1);
+
+
+  // start scroll+time unlock tracking (only if not already read)
+  clearReadTimer();
+  if(speechOk && !chapterRead.has(ch.id) && !chapterDone.has(ch.id)){
+    const wordCount2=ch.texte.split(/\s+/).length;
+    const currentRate=0.9;
+    readTimerDuration=Math.round(wordCount2/(4*currentRate))*1000; // scales with chosen speed
+    readTimerStart=Date.now();
+    let hasScrolledToEnd=false;
+
+    // scroll observer: watch if story bottom is visible
+    const storyEl=document.getElementById('story');
+    let scrollObserver=null;
+    if(storyEl&&'IntersectionObserver' in window){
+      scrollObserver=new IntersectionObserver(entries=>{
+        if(entries[0].isIntersecting){hasScrolledToEnd=true;scrollObserver.disconnect();}
+      },{threshold:0.85});
+      // observe last ~20% of story
+      scrollObserver.observe(storyEl);
+    }
+
+    readTimerInterval=setInterval(()=>{
+      const elapsed=Date.now()-readTimerStart;
+      const timePct=Math.min(100,elapsed/readTimerDuration*100);
+      const fill=document.getElementById('timerFill');
+      const timerEl=document.getElementById('lockTimer');
+      // scroll bar in reader
+      if(scrollBar&&storyEl){
+        const rect=storyEl.getBoundingClientRect();
+        const readerRect=reader.getBoundingClientRect();
+        const scrolled=Math.max(0,readerRect.bottom-rect.bottom);
+        const total=Math.max(1,rect.height-window.innerHeight*0.4);
+        const sPct=Math.min(100,scrolled/total*100);
+        scrollBar.style.width=Math.max(timePct,sPct)+'%';
+      }
+      if(fill)fill.style.width=timePct+'%';
+      if(timerEl){
+        const rem=Math.max(0,Math.ceil((readTimerDuration-elapsed)/1000));
+        const firstNode=timerEl.firstChild;
+        if(firstNode&&firstNode.nodeType===3){
+          if(!hasScrolledToEnd&&rem>0)firstNode.textContent='Lis jusqu\'en bas… '+rem+' sec ';
+          else if(hasScrolledToEnd&&rem>0)firstNode.textContent='Encore '+rem+' sec… ';
+          else firstNode.textContent='✓ Débloqué ! ';
+        }
+      }
+      // unlock when both conditions met: scrolled to end AND min time elapsed
+      if(elapsed>=readTimerDuration&&hasScrolledToEnd){clearReadTimer();unlockComp(ch.id);}
+      // fallback: if no IntersectionObserver, unlock on time alone
+      else if(!('IntersectionObserver' in window)&&elapsed>=readTimerDuration){clearReadTimer();unlockComp(ch.id);}
+    },400);
+  }
+
+  // scroll to reader smoothly (but not on first load)
+  if(document.getElementById('app').dataset.loaded){setTimeout(()=>{zone.scrollIntoView({behavior:'smooth',block:'start'});},80);}
+  document.getElementById('app').dataset.loaded='1';
+}
+
+function clearReadTimer(){
+  if(readTimerInterval){clearInterval(readTimerInterval);readTimerInterval=null;}
+}
+
+/* ====================== ÉCRAN FINAL ====================== */
+function showFinalScreen(){
+  const tt=totals();
+  const pct=tt.t?Math.round(tt.c/tt.t*100):0;
+  const compS=sumComp();
+  document.getElementById('fs-name').textContent=student.prenom+' '+student.nom+' !';
+  const wrap=document.getElementById('fs-score-wrap');
+  wrap.innerHTML=
+    '<div class="fs-score-pill"><div class="sp-num">'+pct+'%</div><div class="sp-label">Score total</div></div>'+
+    '<div class="fs-score-pill"><div class="sp-num">'+compS.c+'/'+compS.t+'</div><div class="sp-label">Compréhension</div></div>'+
+    '<div class="fs-score-pill"><div class="sp-num">8/8</div><div class="sp-label">Chapitres lus</div></div>';
+  const msgs=['Tu as suivi Steffi et ses amis du début jusqu\'à la fin. Bravo pour ta persévérance !',
+    'Tu as découvert le secret de Fort Boyard ! Tu peux maintenant télécharger ton bilan.',
+    'Quelle aventure ! Tu as lu les 8 chapitres et répondu à toutes les questions.'];
+  document.getElementById('fs-msg').textContent=msgs[Math.floor(Math.random()*msgs.length)];
+  document.getElementById('final-screen').classList.add('show');
+  document.getElementById('btnFsPdf').onclick=makePDF;
+  document.getElementById('btnFsClose').onclick=()=>document.getElementById('final-screen').classList.remove('show');
+  launchConfetti();
+}
+
+function launchConfetti(){
+  const colors=['#e8a33d','#7fd1c4','#e6553f','#f3c47a','#4fb286','#f4ecdd'];
+  for(let i=0;i<60;i++){
+    const el=document.createElement('div');
+    el.className='confetti-piece';
+    el.style.cssText=`left:${Math.random()*100}vw;top:-10px;background:${colors[Math.floor(Math.random()*colors.length)]};width:${6+Math.random()*6}px;height:${6+Math.random()*6}px;animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*1.5}s;border-radius:${Math.random()>0.5?'50%':'2px'}`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),(4000+Math.random()*2000));
+  }
+}
+
+function unlockComp(chId){
+  clearReadTimer();
+  chapterRead.add(chId);saveState();
+  const ov=document.getElementById('comp-overlay');
+  if(!ov)return;
+  ov.classList.add('unlocking');
+  setTimeout(()=>{
+    ov.remove();
+    const compEl=ov.closest('.comp')||document.querySelector('.comp');
+    if(compEl){compEl.classList.add('just-unlocked');setTimeout(()=>compEl.classList.remove('just-unlocked'),500);}
+  },420);
+}
+
+function answerComp(ch,qi,oi,optsEl,q){
+  if(!compResults[ch.id])compResults[ch.id]={correct:0,total:ch.q.length,details:new Array(ch.q.length)};
+  const btns=optsEl.querySelectorAll('.opt');
+  if(compResults[ch.id].details[qi])return; // déjà répondu
+  const ok=oi===q.c;
+  btns.forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add('correct');if(i===oi&&!ok)b.classList.add('wrong');});
+  compResults[ch.id].details[qi]={q:q.t,given:q.o[oi],givenIdx:oi,correct:q.o[q.c],ok};
+  compResults[ch.id].correct=compResults[ch.id].details.filter(d=>d&&d.ok).length;
+  refreshFinish(ch);saveState();
+}
+
+function refreshFinish(ch){
+  const fb=document.getElementById('finishBtn');if(!fb)return;
+  const done=compResults[ch.id]&&compResults[ch.id].details.filter(Boolean).length===ch.q.length;
+  fb.disabled=!done;
+  if(chapterDone.has(ch.id)){
+    fb.disabled=true;fb.textContent='✓ Chapitre terminé';
+    document.getElementById('finMsg').textContent='Bravo ! Score : '+compResults[ch.id].correct+'/'+ch.q.length;
+    // show summary card if present
+    const sc=document.getElementById('summary-card-'+ch.id);
+    if(sc)sc.classList.add('show');
+  } else if(done){
+    fb.onclick=()=>{
+      chapterDone.add(ch.id);
+      const curChip=document.getElementById('chip-'+ch.id);
+      if(curChip)curChip.classList.add('done');
+      // unlock next chapter chip
+      const nextId=ch.id+1;
+      const nextChip=document.getElementById('chip-'+nextId);
+      if(nextChip){
+        nextChip.classList.remove('locked');
+        nextChip.innerHTML='<span class="dot"></span> '+nextId+'. '+esc(CHAPTERS.find(c=>c.id===nextId).titre)+'<span class="sev">'+sevEmoji(nextId)+'</span>';
+        nextChip.classList.add('just-unlocked');
+        setTimeout(()=>nextChip.classList.remove('just-unlocked'),500);
+      }
+      // enable → button
+      const nextNavBtn=document.querySelector('.btn-ch-next');
+      if(nextNavBtn&&nextNavBtn.disabled&&nextId<=CHAPTERS.length){
+        nextNavBtn.disabled=false;nextNavBtn.onclick=()=>openChapter(nextId);
+      }
+      refreshFinish(ch);updateProgress();checkUnlock();saveState();
+      // show summary card
+      const sc=document.getElementById('summary-card-'+ch.id);
+      if(sc){sc.classList.add('show');sc.scrollIntoView({behavior:'smooth',block:'nearest'});}
+      // if last chapter, trigger final screen
+      if(ch.id===CHAPTERS.length){setTimeout(()=>showFinalScreen(),800);}
+    };
+  }
+}
+
+function updateProgress(){
+  const pct=Math.round(chapterDone.size/CHAPTERS.length*100);
+  document.getElementById('prog').style.width=pct+'%';
+}
+
+function checkUnlock(){
+  if(chapterDone.size===CHAPTERS.length){
+    const tab=document.getElementById('tab-activites');
+    tab.disabled=false;tab.querySelector('.lk').textContent='🔓';
+    document.getElementById('activites-zone').dataset.locked='';
+    buildActivities();
+  }
+}
+
+/* ====================== GLOSS TOOLTIP ====================== */
+const gbox=document.getElementById('glossbox');
+function applyPhraseGloss(ch){
+  const phrases=(ch.vmulti||[]).map(m=>({words:m[0].split(/\s+/).map(norm).filter(Boolean),label:m[0],def:{fr:m[1],ca:m[2]}}));
+  if(!phrases.length||!readSpans.length)return;
+  const nt=readSpans.map(s=>norm(s.textContent));
+  phrases.forEach(p=>{
+    const n=p.words.length;if(!n)return;
+    for(let i=0;i+n<=readSpans.length;i++){
+      let ok=true;for(let k=0;k<n;k++){if(nt[i+k]!==p.words[k]){ok=false;break;}}
+      if(ok){
+        for(let k=0;k<n;k++){const s=readSpans[i+k];s.classList.add('gloss');s.onclick=(e)=>showGloss(e,p.label,p.def);}
+        break;
+      }
+    }
+  });
+}
+function showGloss(e,word,def){
+  e.stopPropagation();
+  gbox.innerHTML='<span class="gw">'+esc(word)+'</span>'+esc(def.fr)+'<span class="gca">CAT : '+esc(def.ca)+'</span>';
+  gbox.style.display='block';
+  const r=e.target.getBoundingClientRect();
+  let x=r.left,y=r.bottom+8;
+  if(x+260>window.innerWidth)x=window.innerWidth-270;
+  gbox.style.left=Math.max(10,x)+'px';gbox.style.top=y+'px';
+}
+document.addEventListener('click',e=>{if(!e.target.classList.contains('gloss'))gbox.style.display='none';});
+
+/* ====================== AUDIO ====================== */
+function rankFr(v){let s=0;const n=(v.name||'').toLowerCase();const l=(v.lang||'').toLowerCase();
+  if(l.indexOf('fr')===0)s+=4;if(l.indexOf('fr-fr')===0)s+=2;
+  if(n.indexOf('google')>=0)s+=6;
+  if(/amélie|amelie|thomas|audrey|marie|hortense|chantal|nicolas/.test(n))s+=3;
+  if(/natural|enhanced|premium|neural/.test(n))s+=3;
+  return s;}
+function isFr(v){return !!(v.lang&&v.lang.toLowerCase().replace('_','-').indexOf('fr')===0);}
+function frVoices(){return voices.filter(isFr).sort((a,b)=>rankFr(b)-rankFr(a));}
+function loadVoices(){voices=speechSynthesis.getVoices()||[];}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;[500,1500].forEach(t=>setTimeout(loadVoices,t));}
+
+let isPaused=false;
+
+
+
+function toggleAudio(ch){
+  const btn=document.getElementById('audioBtn');
+
+  // if paused → resume
+  if(isPaused){
+    speechSynthesis.resume();
+    isPaused=false;
+    playingBtn=btn;
+    btn.classList.add('playing');btn.textContent='⏸ Pause';
+    return;
+  }
+
+  // if playing → pause
+  if(playingBtn===btn){
+    speechSynthesis.pause();
+    isPaused=true;
+      btn.classList.remove('playing');btn.textContent='▶ Reprendre';
+    return;
+  }
+
+  // start fresh
+  stopAudio();
+  voices=speechSynthesis.getVoices()||voices;
+  const speakText=ch.texte.replace(/[']/g,"'");
+  const u=new SpeechSynthesisUtterance(speakText);
+  u.lang='fr-FR';u.rate=0.9;u.pitch=1;
+  const frV=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith('fr')).sort((a,b)=>rankFr(b)-rankFr(a))[0];
+  if(frV){u.voice=frV;u.lang=frV.lang||'fr-FR';}
+  u.onend=()=>{if(isPaused)return;stopAudio(true);unlockComp(ch.id);};
+
+  currentUtter=u;playingBtn=btn;isPaused=false;
+  btn.classList.add('playing');btn.textContent='⏸ Pause';
+  speechSynthesis.cancel();
+  setTimeout(()=>speechSynthesis.speak(u),80);
+}
+
+function stopAudio(fromEnd){
+  speechSynthesis.cancel();
+  isPaused=false;
+  currentUtter=null;
+  if(playingBtn){
+    playingBtn.classList.remove('playing');
+    playingBtn.textContent='▶ Écouter le texte';
+    playingBtn=null;
+  }
+  if(!fromEnd)clearReadTimer();
+}
+
+/* ====================== ACTIVITÉS ====================== */
+function buildActivities(){
+  const zone=document.getElementById('activites-zone');
+  if(chapterDone.size<CHAPTERS.length){
+    zone.innerHTML='<div class="locked"><div class="lkicon">🔒</div><h3>Activités verrouillées</h3><p>Termine d\'abord les <b>8 chapitres</b> de la lecture (écoute + questions de compréhension). Ensuite, les activités se débloqueront automatiquement.</p><div class="mini-prog">Progression : '+chapterDone.size+' / 8 chapitres</div></div>';
+    buildRedac(false);
+    return;
+  }
+  buildRedac(true);
+  zone.innerHTML='';
+  zone.appendChild(buildMatch());
+  zone.appendChild(buildTF());
+  zone.appendChild(buildTrous());
+  zone.appendChild(buildQuiz());
+}
+
+function buildMatch(){
+  const d=document.createElement('div');d.className='activity';d.id='act-match';
+  d.innerHTML='<h3>① '+esc(ACT.match.titre)+'</h3><p class="ahint">'+esc(ACT.match.hint)+'</p>';
+  ACT.match.pairs.forEach((p,i)=>{
+    const row=document.createElement('div');row.className='match-row';row.id='mrow-'+i;
+    let opt='<option value="">— choisis —</option>';
+    p.opts.forEach(o=>opt+='<option value="'+esc(o)+'">'+esc(o)+'</option>');
+    row.innerHTML='<span class="ml"><b>'+esc(p.l)+'</b></span><span>→</span><select id="msel-'+i+'">'+opt+'</select>';
+    d.appendChild(row);
+  });
+  const btn=document.createElement('button');btn.className='act-check';btn.textContent='Vérifier';
+  const out=document.createElement('div');out.className='act-score';out.id='mscore';
+  if(actResults.match){out.className='act-score'+(actResults.match.correct===actResults.match.total?' good':'');out.textContent='Score enregistré : '+actResults.match.correct+' / '+actResults.match.total;}
+  btn.onclick=()=>{
+    let ok=0;const det=[];
+    ACT.match.pairs.forEach((p,i)=>{
+      const sel=document.getElementById('msel-'+i);const v=sel.value;const row=document.getElementById('mrow-'+i);
+      row.classList.remove('row-ok','row-no');
+      const good=v===p.c;if(good)ok++;
+      row.classList.add(good?'row-ok':'row-no');
+      let solEl=row.querySelector('.sol');if(solEl)solEl.remove();
+      if(!good){const s=document.createElement('span');s.className='sol';s.textContent='✓ '+p.c;row.appendChild(s);}
+      det.push({q:p.l,given:v||'(vide)',correct:p.c,ok:good});
+    });
+    actResults.match={correct:ok,total:ACT.match.pairs.length,details:det};
+    out.className='act-score'+(ok===ACT.match.pairs.length?' good':'');
+    out.textContent='Score : '+ok+' / '+ACT.match.pairs.length+(ok===ACT.match.pairs.length?'  🎉':'');
+    renderResults();
+  };
+  d.appendChild(btn);d.appendChild(out);
+  return d;
+}
+
+function buildTF(){
+  const d=document.createElement('div');d.className='activity';d.id='act-tf';
+  d.innerHTML='<h3>② '+esc(ACT.tf.titre)+'</h3><p class="ahint">'+esc(ACT.tf.hint)+'</p>';
+  ACT.tf.items.forEach((it,i)=>{
+    const row=document.createElement('div');row.className='tf-row';row.id='tfrow-'+i;
+    row.innerHTML='<span class="tft">'+esc(it.t)+'</span><span class="tf-btns"><button class="tf-btn" data-v="1">Vrai</button><button class="tf-btn" data-v="0">Faux</button></span>';
+    row.querySelectorAll('.tf-btn').forEach(b=>b.onclick=()=>{row.querySelectorAll('.tf-btn').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');row.dataset.ans=b.dataset.v;});
+    d.appendChild(row);
+  });
+  const btn=document.createElement('button');btn.className='act-check';btn.textContent='Vérifier';
+  const out=document.createElement('div');out.className='act-score';out.id='tfscore';
+  if(actResults.tf){out.className='act-score'+(actResults.tf.correct===actResults.tf.total?' good':'');out.textContent='Score enregistré : '+actResults.tf.correct+' / '+actResults.tf.total;}
+  btn.onclick=()=>{
+    let ok=0;const det=[];
+    ACT.tf.items.forEach((it,i)=>{
+      const row=document.getElementById('tfrow-'+i);const ans=row.dataset.ans;
+      const given=ans===undefined?null:(ans==='1');const good=given===it.c;if(good)ok++;
+      row.classList.remove('row-ok','row-no');row.classList.add(good?'row-ok':'row-no');
+      det.push({q:it.t,given:given===null?'(vide)':(given?'Vrai':'Faux'),correct:it.c?'Vrai':'Faux',ok:good});
+    });
+    actResults.tf={correct:ok,total:ACT.tf.items.length,details:det};
+    out.className='act-score'+(ok===ACT.tf.items.length?' good':'');
+    out.textContent='Score : '+ok+' / '+ACT.tf.items.length+(ok===ACT.tf.items.length?'  🎉':'');
+    renderResults();
+  };
+  d.appendChild(btn);d.appendChild(out);
+  return d;
+}
+
+function buildTrous(){
+  const d=document.createElement('div');d.className='activity';d.id='act-trous';
+  d.innerHTML='<h3>③ '+esc(ACT.trous.titre)+'</h3><p class="ahint">'+esc(ACT.trous.hint)+' &nbsp;<b>Mots :</b> '+ACT.trous.banque.map(esc).join(' · ')+'</p>';
+  ACT.trous.phrases.forEach((p,i)=>{
+    const row=document.createElement('div');row.className='trou-row';row.id='trow-'+i;
+    let opt='<option value="">— —</option>';ACT.trous.banque.forEach(o=>opt+='<option value="'+esc(o)+'">'+esc(o)+'</option>');
+    row.innerHTML='<span class="tt">'+esc(p.a)+' </span><select id="tsel-'+i+'">'+opt+'</select><span class="tt"> '+esc(p.b)+'</span>';
+    d.appendChild(row);
+  });
+  const btn=document.createElement('button');btn.className='act-check';btn.textContent='Vérifier';
+  const out=document.createElement('div');out.className='act-score';out.id='tscore';
+  if(actResults.trous){out.className='act-score'+(actResults.trous.correct===actResults.trous.total?' good':'');out.textContent='Score enregistré : '+actResults.trous.correct+' / '+actResults.trous.total;}
+  btn.onclick=()=>{
+    let ok=0;const det=[];
+    ACT.trous.phrases.forEach((p,i)=>{
+      const v=document.getElementById('tsel-'+i).value;const row=document.getElementById('trow-'+i);
+      const good=v===p.c;if(good)ok++;
+      row.classList.remove('row-ok','row-no');row.classList.add(good?'row-ok':'row-no');
+      let solEl=row.querySelector('.sol');if(solEl)solEl.remove();
+      if(!good){const s=document.createElement('span');s.className='sol';s.textContent='✓ '+p.c;row.appendChild(s);}
+      det.push({q:p.a+' ___ '+p.b,given:v||'(vide)',correct:p.c,ok:good});
+    });
+    actResults.trous={correct:ok,total:ACT.trous.phrases.length,details:det};
+    out.className='act-score'+(ok===ACT.trous.phrases.length?' good':'');
+    out.textContent='Score : '+ok+' / '+ACT.trous.phrases.length+(ok===ACT.trous.phrases.length?'  🎉':'');
+    renderResults();
+  };
+  d.appendChild(btn);d.appendChild(out);
+  return d;
+}
+
+function buildQuiz(){
+  const d=document.createElement('div');d.className='activity';d.id='act-quiz';
+  d.innerHTML='<h3>④ '+esc(ACT.quiz.titre)+'</h3><p class="ahint">'+esc(ACT.quiz.hint)+'</p>';
+  ACT.quiz.items.forEach((q,i)=>{
+    const qd=document.createElement('div');qd.className='q';qd.style.background='rgba(8,26,35,.4)';qd.style.borderColor='var(--line)';
+    qd.innerHTML='<div class="qt" style="color:var(--cream)">'+(i+1)+'. '+esc(q.t)+'</div>';
+    const opts=document.createElement('div');opts.className='opts';
+    q.o.forEach((o,oi)=>{
+      const ob=document.createElement('button');ob.className='opt';ob.style.background='rgba(244,236,221,.05)';ob.style.color='var(--cream)';ob.textContent=o;
+      ob.dataset.qi=i;ob.dataset.oi=oi;
+      ob.onclick=()=>{opts.querySelectorAll('.opt').forEach(x=>x.style.outline='');ob.style.outline='2px solid var(--foam)';opts.dataset.sel=oi;};
+      opts.appendChild(ob);
+    });
+    qd.appendChild(opts);qd.id='qz-'+i;d.appendChild(qd);
+  });
+  const btn=document.createElement('button');btn.className='act-check';btn.textContent='Vérifier';
+  const out=document.createElement('div');out.className='act-score';out.id='qzscore';
+  if(actResults.quiz){out.className='act-score'+(actResults.quiz.correct===actResults.quiz.total?' good':'');out.textContent='Score enregistré : '+actResults.quiz.correct+' / '+actResults.quiz.total;}
+  btn.onclick=()=>{
+    let ok=0;const det=[];
+    ACT.quiz.items.forEach((q,i)=>{
+      const opts=document.querySelector('#qz-'+i+' .opts');const sel=opts.dataset.sel;
+      const givenIdx=sel===undefined?-1:+sel;const good=givenIdx===q.c;if(good)ok++;
+      opts.querySelectorAll('.opt').forEach((b,oi)=>{b.disabled=true;if(oi===q.c)b.classList.add('correct');if(oi===givenIdx&&!good)b.classList.add('wrong');});
+      det.push({q:q.t,given:givenIdx<0?'(vide)':q.o[givenIdx],correct:q.o[q.c],ok:good});
+    });
+    actResults.quiz={correct:ok,total:ACT.quiz.items.length,details:det};
+    out.className='act-score'+(ok===ACT.quiz.items.length?' good':'');
+    out.textContent='Score : '+ok+' / '+ACT.quiz.items.length+(ok===ACT.quiz.items.length?'  🎉':'');
+    renderResults();
+  };
+  d.appendChild(btn);d.appendChild(out);
+  return d;
+}
+
+/* ====================== RÉDACTION ====================== */
+
+// Checklist items: label + threshold (min words when this item "lights up")
+const REDAC_CHECKS=[
+  {id:'perso', label:'Les personnages principaux',  ch:[1,2],  threshold:10},
+  {id:'lieu',  label:'Le lieu et le moment',        ch:[1],    threshold:20},
+  {id:'pb',    label:'Le problème découvert',       ch:[3,4],  threshold:35},
+  {id:'action',label:'Les actions des personnages', ch:[5,6,7],threshold:55},
+  {id:'fin',   label:'La fin de l\'histoire',       ch:[7,8],  threshold:70},
+];
+const WC_MIN=60, WC_MAX=100;
+
+function buildRedac(unlocked){
+  const zone=document.getElementById('redac-zone');
+  if(!zone)return;
+  zone.innerHTML='';
+  if(!unlocked){
+    const lock=document.createElement('div');lock.className='locked';lock.style.marginTop='24px';
+    lock.innerHTML='<div class="lkicon">✍️</div><h3>Rédaction verrouillée</h3><p>Termine les 8 chapitres et les activités pour débloquer la rédaction finale.</p><div class="mini-prog">Progression : '+chapterDone.size+' / 8 chapitres</div>';
+    zone.appendChild(lock);
+    return;
+  }
+
+  const frame=document.createElement('div');frame.className='redac-frame';
+  frame.innerHTML=
+    '<h3>✍️ ⑤ Mon résumé de l\'histoire</h3>'+
+    '<p class="redac-hint">En 60 à 100 mots, raconte l\'histoire dans tes propres mots. Relis les chapitres si tu as besoin de te souvenir des détails !</p>'+
+    '<div class="redac-guide">'+
+      '<div class="redac-guide-item"><div class="rg-q">Qui ?</div><div class="rg-ex">Cinq jeunes amis : Pierre, Nicole, Steffi, Marc et Chantal…</div></div>'+
+      '<div class="redac-guide-item"><div class="rg-q">Où &amp; quand ?</div><div class="rg-ex">En juillet, dans un camping sur l\'île d\'Oléron…</div></div>'+
+      '<div class="redac-guide-item"><div class="rg-q">Que se passe-t-il ?</div><div class="rg-ex">Ils remarquent deux voisins bizarres qui vont la nuit à Fort Boyard…</div></div>'+
+      '<div class="redac-guide-item"><div class="rg-q">Comment ça finit ?</div><div class="rg-ex">La police arrive et les gangsters sont arrêtés…</div></div>'+
+    '</div>'+
+    // checklist
+    '<div class="redac-checklist" id="redacChecklist">'+
+      REDAC_CHECKS.map(c=>'<span class="rc-item" id="rci-'+c.id+'"><span class="rc-dot"></span>'+esc(c.label)+'</span>').join('')+
+    '</div>'+
+    '<textarea class="redac-textarea" id="redacTA" placeholder="Écris ton résumé ici… (60–100 mots)"></textarea>'+
+    '<div class="no-paste-hint" id="noPasteHint">✋ Copier-coller désactivé — écris avec tes propres mots !</div>'+
+    '<div class="wc-bar-wrap"><div class="wc-bar-fill" id="wcBarFill"></div></div>'+
+    '<div class="redac-footer">'+
+      '<span class="redac-wordcount">Mots : <b id="redacWC">0</b> / <span style="color:#888">60–100</span></span>'+
+      '<button class="redac-save" id="redacSave">💾 Enregistrer</button>'+
+      '<span class="redac-saved" id="redacSaved">✓ Enregistré !</span>'+
+    '</div>'+
+    // conseil (visible si < 60 mots au moment de sauvegarder)
+    '<div class="redac-tip" id="redacTip">'+
+      '<p class="rt-title">💡 Pas encore fini !</p>'+
+      '<p class="rt-body" id="redacTipBody"></p>'+
+      '<div class="rt-chapters" id="redacTipChs"></div>'+
+    '</div>'+
+    // félicitation (visible si ≥ 60 mots)
+    '<div class="redac-congrats" id="redacCongrats">'+
+      '<p class="rc-title">🎉 Excellent travail !</p>'+
+      '<p class="rc-body">Ton résumé est complet. Tu peux encore le relire et l\'améliorer avant de télécharger le PDF.</p>'+
+    '</div>';
+
+  zone.appendChild(frame);
+
+  const ta=document.getElementById('redacTA');
+  const wcEl=document.getElementById('redacWC');
+  const bar=document.getElementById('wcBarFill');
+  const savedMsg=document.getElementById('redacSaved');
+  const tipPanel=document.getElementById('redacTip');
+  const tipBody=document.getElementById('redacTipBody');
+  const tipChs=document.getElementById('redacTipChs');
+  const congrats=document.getElementById('redacCongrats');
+
+  // restore
+  ta.value=redacText;
+  updateRedacUI(countWords(redacText));
+
+  ta.addEventListener('input',()=>{
+    redacText=ta.value;
+    const wc=countWords(redacText);
+    updateRedacUI(wc);
+    savedMsg.classList.remove('show');
+    // hide panels while typing
+    tipPanel.classList.remove('show');
+    congrats.classList.remove('show');
+  });
+
+  // bloquejar enganxar (paste) i arrossegar text (drop)
+  ta.addEventListener('paste',e=>{
+    e.preventDefault();
+    showNoPasteHint();
+  });
+  ta.addEventListener('drop',e=>{
+    e.preventDefault();
+    showNoPasteHint();
+  });
+
+  let noPasteTimer=null;
+  function showNoPasteHint(){
+    ta.classList.add('no-paste-flash');
+    clearTimeout(noPasteTimer);
+    noPasteTimer=setTimeout(()=>ta.classList.remove('no-paste-flash'),600);
+    // mostra un missatge breu
+    const hint=document.getElementById('noPasteHint');
+    if(hint){hint.classList.add('show');clearTimeout(hint._t);hint._t=setTimeout(()=>hint.classList.remove('show'),2800);}
+  }
+
+  document.getElementById('redacSave').onclick=()=>{
+    redacText=ta.value;
+    const wc=countWords(redacText);
+    saveState();
+    savedMsg.classList.add('show');
+    setTimeout(()=>savedMsg.classList.remove('show'),2500);
+    // show tip or congrats
+    tipPanel.classList.remove('show');
+    congrats.classList.remove('show');
+    if(wc===0){
+      showTip(tipPanel,tipBody,tipChs,wc);
+    } else if(wc<WC_MIN){
+      showTip(tipPanel,tipBody,tipChs,wc);
+    } else if(wc>WC_MAX){
+      tipBody.textContent='Ton texte est un peu long ('+wc+' mots). Essaie de le raccourcir un peu pour aller à l\'essentiel !';
+      tipChs.innerHTML='';
+      tipPanel.classList.add('show');
+    } else {
+      congrats.classList.add('show');
+    }
+  };
+
+  function updateRedacUI(wc){
+    wcEl.textContent=wc;
+    // couleur compteur
+    wcEl.className=wc===0?'':wc<WC_MIN?'low':wc<=WC_MAX?'ok':'over';
+    // barre de progrès (0–100 mots → 0–100%)
+    const pct=Math.min(100,Math.round(wc/WC_MAX*100));
+    bar.style.width=pct+'%';
+    bar.style.background=wc===0?'rgba(10,31,43,.15)':wc<WC_MIN?'#e8a33d':wc<=WC_MAX?'var(--ok)':'var(--coral)';
+    // border textarea
+    ta.classList.remove('wc-low','wc-ok','wc-over');
+    if(wc>0&&wc<WC_MIN)ta.classList.add('wc-low');
+    else if(wc>=WC_MIN&&wc<=WC_MAX)ta.classList.add('wc-ok');
+    else if(wc>WC_MAX)ta.classList.add('wc-over');
+    // checklist
+    REDAC_CHECKS.forEach(c=>{
+      const el=document.getElementById('rci-'+c.id);
+      if(el)el.classList.toggle('done',wc>=c.threshold);
+    });
+  }
+
+  function showTip(panel,body,chsEl,wc){
+    // troba quins elements de la checklist falten
+    const missing=REDAC_CHECKS.filter(c=>wc<c.threshold);
+    const missingLabels=missing.map(c=>c.label);
+    if(wc===0){
+      body.textContent='Tu n\'as pas encore écrit ton résumé. Commence par présenter les personnages et le lieu !';
+    } else {
+      const need=missingLabels.length;
+      body.textContent='Il manque encore '+(need===1?'un élément':need+' éléments')+' dans ton résumé. Relis les chapitres indiqués pour t\'en souvenir :';
+    }
+    // boutons de chapitres à relire
+    const chToReread=[...new Set(missing.flatMap(c=>c.ch))].sort((a,b)=>a-b);
+    chsEl.innerHTML='';
+    if(chToReread.length){
+      chsEl.innerHTML='<span style="font-family:var(--mono);font-size:11px;color:#7a4a00;align-self:center">Relis :</span>';
+      chToReread.forEach(chId=>{
+        const ch=CHAPTERS.find(c=>c.id===chId);
+        const btn=document.createElement('button');
+        btn.className='rt-ch';
+        btn.textContent='Ch.'+chId+' — '+ch.titre;
+        btn.onclick=()=>{
+          // switch to lecture tab and open that chapter
+          document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+          document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+          document.getElementById('tab-lecture').classList.add('active');
+          document.getElementById('view-lecture').classList.add('active');
+          stopAudio();
+          openChapter(chId);
+          window.scrollTo({top:0,behavior:'smooth'});
+        };
+        chsEl.appendChild(btn);
+      });
+    }
+    panel.classList.add('show');
+  }
+}
+function countWords(s){return s.trim()===''?0:s.trim().split(/\s+/).length;}
+
+/* ====================== RÉSULTATS ====================== */
+function totals(){
+  let c=0,t=0;
+  CHAPTERS.forEach(ch=>{if(compResults[ch.id]){c+=compResults[ch.id].correct;t+=compResults[ch.id].total;}else t+=ch.q.length;});
+  ['match','tf','trous','quiz'].forEach(k=>{const a=actResults[k];if(a){c+=a.correct;t+=a.total;}else{t+=ACT[k].pairs?ACT[k].pairs.length:(ACT[k].items?ACT[k].items.length:ACT[k].phrases.length);}});
+  return {c,t};
+}
+
+function renderResults(){
+  const zone=document.getElementById('resultats-zone');
+  const tt=totals();const pct=tt.t?Math.round(tt.c/tt.t*100):0;
+  let html='<div class="score-hero"><div class="score-big">'+tt.c+' / '+tt.t+'</div><div class="score-lab">Score total · '+pct+'%</div></div>';
+  html+='<table class="score-table"><tr><th>Partie</th><th style="text-align:right">Note</th></tr>';
+  html+='<tr><td>Compréhension (8 chapitres)</td><td class="sc">'+sumComp().c+' / '+sumComp().t+'</td></tr>';
+  html+=row('① Vocabulaire — relier',actResults.match,ACT.match.pairs.length);
+  html+=row('② Vrai ou Faux',actResults.tf,ACT.tf.items.length);
+  html+=row('③ Texte à trous',actResults.trous,ACT.trous.phrases.length);
+  html+=row('④ Quiz général',actResults.quiz,ACT.quiz.items.length);
+  const wc=countWords(redacText);
+  html+='<tr><td>⑤ Rédaction</td><td class="sc" style="font-family:var(--mono);color:var(--foam)">'+(wc>0?wc+' mots':'—')+'</td></tr>';
+  html+='</table>';
+  // résumé auto-évaluation
+  html+='<div class="sev-summary"><h4 class="sev-h">🧭 Mon auto-évaluation</h4><div class="sev-grid">';
+  CHAPTERS.forEach(ch=>{const v=selfEval[ch.id];const e=v==='facile'?'😀':v==='moyen'?'😐':v==='difficile'?'😟':'—';const lab=v?v:'(à faire)';html+='<div class="sev-cell"><span class="sev-e">'+e+'</span><span>Ch.'+ch.id+'</span><span class="sev-l">'+lab+'</span></div>';});
+  html+='</div></div>';
+  const ready=chapterDone.size===CHAPTERS.length;
+  html+='<button class="btn-pdf" id="btnPdf"'+(ready?'':' disabled')+'>⬇ Télécharger le PDF des résultats</button>';
+  html+='<p class="pdf-note">'+(ready?'Le PDF contient toutes les réponses, la rédaction, les notes et l\'auto-évaluation — prêt à déposer sur Google Classroom.':'Termine d\'abord les 8 chapitres pour activer le PDF.')+'</p>';
+  html+='<button class="btn-reset" id="btnReset">🔄 Recommencer à zéro (efface tout)</button>';
+  zone.innerHTML=html;
+  if(ready)document.getElementById('btnPdf').onclick=makePDF;
+  document.getElementById('btnReset').onclick=()=>{if(confirm('Effacer toute la progression de '+student.prenom+' '+student.nom+' ? Cette action est définitive.')){clearState();location.reload();}};
+  saveState();
+}
+function sumComp(){let c=0,t=0;CHAPTERS.forEach(ch=>{if(compResults[ch.id]){c+=compResults[ch.id].correct;t+=compResults[ch.id].total;}else t+=ch.q.length;});return{c,t};}
+function row(label,a,max){const v=a?a.correct+' / '+a.total:'— / '+max;return '<tr><td>'+label+'</td><td class="sc">'+v+'</td></tr>';}
+
+/* ====================== PDF ====================== */
+function makePDF(){
+  if(!window.jspdf){alert("Le générateur de PDF n'a pas pu se charger (connexion internet requise).");return;}
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'pt',format:'a4'});
+  const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();
+  let y=54;const L=46,R=W-46;
+  const line=(txt,opt={})=>{
+    doc.setFont('helvetica',opt.style||'normal');doc.setFontSize(opt.size||11);
+    if(opt.color)doc.setTextColor(...opt.color);else doc.setTextColor(20,30,40);
+    const lines=doc.splitTextToSize(txt,opt.w||(R-L));
+    lines.forEach(ln=>{if(y>H-50){doc.addPage();y=54;}doc.text(ln,opt.x||L,y);y+=(opt.lh||15);});
+  };
+  const rule=()=>{if(y>H-50){doc.addPage();y=54;}doc.setDrawColor(200);doc.line(L,y,R,y);y+=14;};
+
+  // header band
+  doc.setFillColor(14,46,61);doc.rect(0,0,W,30,'F');
+  doc.setFillColor(232,163,61);doc.rect(0,30,W,4,'F');
+  y=58;
+  line('DES VOISINS MYSTÉRIEUX',{style:'bold',size:20,color:[14,46,61]});
+  line('Lecture interactive — niveaux A1-A2  ·  Bilan d\'activités',{size:10,color:[120,120,120]});
+  y+=4;
+  line('Élève : '+student.prenom+' '+student.nom,{style:'bold',size:13});
+  const dt=new Date();line('Date : '+dt.toLocaleDateString('fr-FR')+'   ·   Heure : '+dt.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),{size:10,color:[120,120,120]});
+  y+=6;rule();
+
+  const tt=totals();const pct=tt.t?Math.round(tt.c/tt.t*100):0;
+  doc.setFillColor(245,239,226);doc.roundedRect(L,y,R-L,42,6,6,'F');
+  doc.setFont('helvetica','bold');doc.setFontSize(18);doc.setTextColor(14,46,61);
+  doc.text('SCORE TOTAL : '+tt.c+' / '+tt.t+'   ('+pct+'%)',L+16,y+27);
+  y+=60;
+
+  // comprehension detail
+  line('COMPRÉHENSION — par chapitre',{style:'bold',size:13,color:[31,111,122]});y+=2;
+  CHAPTERS.forEach(ch=>{
+    const r=compResults[ch.id];
+    line('Chapitre '+ch.id+' — '+ch.titre+'   ['+(r?r.correct:0)+'/'+ch.q.length+']',{style:'bold',size:11});
+    if(r){r.details.forEach((d,i)=>{
+      line((d.ok?'[OK]  ':'[X]   ')+'Q'+(i+1)+' : '+d.q,{size:10,x:L+12,w:R-L-12,color:d.ok?[40,120,80]:[180,60,45]});
+      line('Réponse : '+d.given+(d.ok?'':'   |   Correct : '+d.correct),{size:9.5,x:L+24,w:R-L-24,color:[90,90,90]});
+    });}else line('(non répondu)',{size:10,x:L+12,color:[150,150,150]});
+    y+=4;
+  });
+  y+=2;rule();
+
+  // activities detail
+  const blocks=[['① Vocabulaire — relier','match'],['② Vrai ou Faux','tf'],['③ Texte à trous','trous'],['④ Quiz général','quiz']];
+  blocks.forEach(([label,key])=>{
+    const a=actResults[key];const max=key==='match'?ACT.match.pairs.length:key==='tf'?ACT.tf.items.length:key==='trous'?ACT.trous.phrases.length:ACT.quiz.items.length;
+    line(label+'   ['+(a?a.correct:0)+'/'+max+']',{style:'bold',size:12,color:[31,111,122]});
+    if(a){a.details.forEach((d,i)=>{
+      line((d.ok?'[OK]  ':'[X]   ')+(i+1)+'. '+d.q,{size:10,x:L+12,w:R-L-12,color:d.ok?[40,120,80]:[180,60,45]});
+      line('Réponse : '+d.given+(d.ok?'':'   |   Correct : '+d.correct),{size:9.5,x:L+24,w:R-L-24,color:[90,90,90]});
+    });}else line('(activité non réalisée)',{size:10,x:L+12,color:[150,150,150]});
+    y+=6;
+  });
+
+  // rédaction
+  y+=2;rule();
+  line('⑤ RÉDACTION — Mon résumé de l\'histoire',{style:'bold',size:12,color:[31,111,122]});
+  if(redacText.trim()){
+    line(redacText.trim(),{size:11,lh:16,w:R-L-12,x:L+12,color:[30,40,50]});
+    line('('+countWords(redacText)+' mots)',{size:9,color:[120,120,120],x:L+12});
+  }else{
+    line('(rédaction non rédigée)',{size:10,x:L+12,color:[150,150,150]});
+  }
+
+  // auto-évaluation
+  y+=2;rule();
+  line('AUTO-ÉVALUATION (ressenti de l\'élève)',{style:'bold',size:12,color:[31,111,122]});
+  CHAPTERS.forEach(ch=>{const v=selfEval[ch.id];const lab=v?({facile:'Facile',moyen:'Moyen',difficile:'Difficile'}[v]):'(non indiqué)';line('Chapitre '+ch.id+' — '+ch.titre+' : '+lab,{size:10,x:L+12,w:R-L-12,color:[90,90,90]});});
+
+  // footer on each page
+  const pages=doc.internal.getNumberOfPages();
+  for(let p=1;p<=pages;p++){doc.setPage(p);doc.setFontSize(8);doc.setTextColor(150);doc.text('Des voisins mystérieux · '+student.prenom+' '+student.nom+'  —  page '+p+'/'+pages,L,H-24);}
+
+  const safe=(student.nom+'_'+student.prenom).replace(/[^a-zA-Z0-9-]/g,'_');
+  doc.save('Voisins_mysterieux_'+safe+'.pdf');
+}
+</script>
